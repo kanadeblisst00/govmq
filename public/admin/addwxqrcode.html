@@ -1,0 +1,278 @@
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">QR INVENTORY · BATCH IMPORT</span>
+        <h1>批量添加定额收款码</h1>
+        <p>上传设置好固定收款金额的微信二维码图片，核对面额后批量写入码库，访客扫码无需手动输入金额。</p>
+    </div>
+</section>
+
+<div class="layui-upload content-card">
+    <div class="workflow-strip" aria-label="导入步骤说明">
+        <div class="workflow-step">
+            <b>01</b>
+            <div><strong>上传或手动录入</strong><span>支持多选上传微信定额收款海报，服务端优先精准解码。</span></div>
+        </div>
+        <div class="workflow-step">
+            <b>02</b>
+            <div><strong>填写对应面额</strong><span>单击表格「金额」单元格填写如 <code>9.99</code>，跨页编辑自动保留。</span></div>
+        </div>
+        <div class="workflow-step">
+            <b>03</b>
+            <div><strong>校验去重入库</strong><span>点击「保存二维码」逐条校验入库，失败行自动保留便于修正重试。</span></div>
+        </div>
+    </div>
+
+    <div class="upload-actions">
+        <button type="button" class="layui-btn" id="testList">
+            <i class="layui-icon layui-icon-upload-drag"></i>选择微信定额二维码
+        </button>
+        <button type="button" class="layui-btn layui-btn-warm" onclick="openManualAdd()">
+            <i class="layui-icon layui-icon-addition"></i>手动添加链接
+        </button>
+        <button type="button" class="layui-btn layui-btn-normal" onclick="saveqr()">
+            <i class="layui-icon layui-icon-ok"></i>保存二维码队列
+        </button>
+    </div>
+    <p class="manual-add-tip" style="margin: 12px 0 14px;">提示：若个别复杂海报识别失败，可使用「手动添加链接」粘贴解码文本与金额后统一保存。</p>
+
+    <table class="layui-hide" id="test" lay-filter="wxqrlist"></table>
+</div>
+
+<script type="text/html" id="barDemo">
+    <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">移除</a>
+</script>
+<script>
+    // imgs 为全量数据源；layui 分页 cache 仅含当前页，不能直接拿来保存
+    var imgs = [], mytable, qrRowSeq = 0, qrSaving = false;
+
+    function nextQrUid() {
+        qrRowSeq += 1;
+        return 'qr_' + Date.now() + '_' + qrRowSeq;
+    }
+
+    function refreshQrTable(keepPage) {
+        var opt = {data: imgs, page: {curr: 1}};
+        if (keepPage && mytable && mytable.config && mytable.config.page) {
+            opt.page = {
+                curr: mytable.config.page.curr || 1
+            };
+        }
+        mytable.reload(opt);
+    }
+
+    function findQrIndexByUid(uid) {
+        for (var i = 0; i < imgs.length; i++) {
+            if (imgs[i].uid === uid) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    function mountQrTable(queue) {
+        if (queue !== imgs) return;
+        govmqInstallCsrf(layui.jquery);
+        var $ = layui.jquery
+            , upload = layui.upload
+            , layer = layui.layer
+            , table = layui.table;
+
+        mytable = table.render({
+            elem: '#test'
+            , data: imgs
+            , limit: 10
+            , limits: [5, 10, 20, 50, 100]
+            , cols: [[
+                {type: 'numbers', title: '序号', width: 70}
+                , {
+                    field: 'b64', width: 168, title: '二维码预览', templet: function (data) {
+                        return "<img src='" + govmqEscapeHtml(data.b64) + "'/>"
+                    }
+                }
+                , {field: 'url', minWidth: 220, title: '解析内容链接', templet: function (data) { return govmqEscapeHtml(data.url); }}
+                , {field: 'money', width: 130, title: '金额 (点击编辑)', edit: "text"}
+                , {title: '操作', width: 96, align: 'center', toolbar: '#barDemo'}
+            ]]
+            , page: true
+            , skin: 'line'
+        });
+
+        // 单元格编辑后写回全量 imgs，避免翻页丢失
+        table.on('edit(wxqrlist)', function (obj) {
+            var idx = findQrIndexByUid(obj.data.uid);
+            if (idx < 0) {
+                return;
+            }
+            imgs[idx][obj.field] = obj.value;
+        });
+
+        table.on('tool(wxqrlist)', function (obj) {
+            if (obj.event === 'del') {
+                layer.confirm('确定从待保存队列移除该行吗？', {skin: 'govmq-dialog-danger'}, function (index) {
+                    var idx = findQrIndexByUid(obj.data.uid);
+                    if (idx >= 0) {
+                        imgs.splice(idx, 1);
+                    }
+                    refreshQrTable(true);
+                    layer.close(index);
+                });
+            }
+        });
+
+        upload.render({
+            elem: '#testList'
+            , accept: 'images'
+            , multiple: true
+            , auto: false
+            , choose: function (obj) {
+                obj.preview(function (index, file, result) {
+                    layer.msg('正在识别二维码，请稍候');
+                    govmqDecodeQr(file, result, 'poster', function (value, preview, error) {
+                        if (queue !== imgs) return;
+                        if (value) addQrRow(value, '', preview);
+                        else layer.msg(govmqEscapeHtml(error || '未识别到二维码'), {skin: 'govmq-message-danger'});
+                    });
+                });
+            }
+        });
+    }
+    layui.use(['upload', 'table', 'layer', 'form'], mountQrTable.bind(null, imgs));
+
+    function addQrRow(url, money, b64) {
+        imgs.push({
+            uid: nextQrUid(),
+            index: imgs.length,
+            money: money == null ? '' : String(money),
+            b64: b64 || ('enQrcode?url=' + encodeURIComponent(url)),
+            url: url
+        });
+        refreshQrTable(true);
+    }
+
+    function openManualAdd() {
+        var $ = layui.jquery;
+        layer.open({
+            type: 1,
+            title: '手动添加定额二维码',
+            area: ['520px', '280px'],
+            content: [
+                '<div class="layui-form modal-form-body">',
+                '  <div class="layui-form-item">',
+                '    <label class="layui-form-label">二维码链接</label>',
+                '    <div class="layui-input-block">',
+                '      <input type="text" id="manualPayUrl" placeholder="粘贴识别后的 wxp:// 二维码内容" autocomplete="off" class="layui-input">',
+                '    </div>',
+                '  </div>',
+                '  <div class="layui-form-item">',
+                '    <label class="layui-form-label">固定金额</label>',
+                '    <div class="layui-input-block">',
+                '      <input type="text" id="manualMoney" placeholder="例如 5.00（两位小数）" autocomplete="off" class="layui-input">',
+                '    </div>',
+                '  </div>',
+                '</div>'
+            ].join(''),
+            btn: ['加入列表', '取消'],
+            yes: function (index) {
+                var url = $.trim($('#manualPayUrl').val() || '');
+                var money = $.trim($('#manualMoney').val() || '');
+                if (url === '') {
+                    layer.msg('请填写二维码链接', {skin: 'govmq-message-danger'});
+                    return;
+                }
+                if (money === '' || checkRate(money) === false) {
+                    layer.msg('金额格式有误', {skin: 'govmq-message-danger'});
+                    return;
+                }
+                var priceKey = Number(money).toFixed(2);
+                for (var i = 0; i < imgs.length; i++) {
+                    if (String(imgs[i].money) !== '' && Number(imgs[i].money).toFixed(2) === priceKey) {
+                        layer.msg('列表中已有金额 ' + priceKey + ' 元，请勿重复添加', {skin: 'govmq-message-danger'});
+                        return;
+                    }
+                }
+                addQrRow(url, priceKey, 'enQrcode?url=' + encodeURIComponent(url));
+                layer.close(index);
+                layer.msg('已加入列表，请点击保存二维码队列');
+            }
+        });
+    }
+
+    function saveqr() {
+        if (qrSaving) {
+            layer.msg('正在保存二维码，请稍候');
+            return;
+        }
+        if (!imgs.length) {
+            layer.msg('请先上传或手动添加二维码', {skin: 'govmq-message-danger'});
+            return;
+        }
+        var seen = {};
+        for (var i = 0; i < imgs.length; i++) {
+            if (!imgs[i].url) {
+                layer.msg("序号为" + (i + 1) + "的二维码内容为空", {skin: 'govmq-message-danger'});
+                return;
+            }
+            if (imgs[i].money === '' || checkRate(imgs[i].money) === false) {
+                layer.msg("序号为" + (i + 1) + "的二维码金额有误，请检查", {skin: 'govmq-message-danger'});
+                return;
+            }
+            var priceKey = Number(imgs[i].money).toFixed(2);
+            if (seen[priceKey]) {
+                layer.msg("金额 " + priceKey + " 元重复，请修改后再保存", {skin: 'govmq-message-danger'});
+                return;
+            }
+            seen[priceKey] = true;
+        }
+        qrSaving = true;
+        // Keep the validated values independent of edits while requests are in flight.
+        var queue = imgs;
+        var batch = queue.map(function (row) {
+            return {uid: row.uid, url: row.url, money: row.money};
+        });
+        var changed = false, next = 0;
+
+        function finish(message, failed) {
+            if (queue !== imgs) return;
+            qrSaving = false;
+            refreshQrTable(false);
+            layer.msg(message, failed ? {skin: 'govmq-message-danger'} : {});
+        }
+
+        function submitNext() {
+            var item;
+            function unchanged(row) {
+                return row.uid === item.uid && row.money === item.money && row.url === item.url;
+            }
+            item = batch[next++];
+            while (item && !queue.some(unchanged)) {
+                changed = true;
+                item = batch[next++];
+            }
+            if (!item) {
+                finish(changed ? '部分行已修改或移除，请核对剩余队列' : '操作成功！');
+                return;
+            }
+            $.post("admin/index/addPayQrcode", "type=1&pay_url=" + encodeURIComponent(item.url) + "&price=" + item.money, function (data) {
+                if (data.code !== 1) {
+                    finish(data.msg || '保存失败', true);
+                    return;
+                }
+                var saved = queue.findIndex(unchanged);
+                if (saved >= 0) {
+                    queue.splice(saved, 1);
+                    if (queue === imgs) refreshQrTable(false);
+                } else {
+                    changed = true;
+                }
+                submitNext();
+            }).fail(function () {
+                finish('保存请求失败', true);
+            });
+        }
+        submitNext();
+    }
+
+    function checkRate(input) {
+        return /^\d{1,8}(\.\d{1,2})?$/.test(String(input)) && Number(input) > 0;
+    }
+</script>

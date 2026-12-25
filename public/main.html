@@ -1,0 +1,125 @@
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">OVERVIEW · ANALYTICS</span>
+        <h1>收款数据总览</h1>
+        <p>实时汇总微信支付入账金额、订单履约表现与当前运行环境参数。</p>
+    </div>
+    <span class="heading-badge"><i></i>实时统计 · 每日 00:00 自动归零</span>
+</section>
+
+<section class="revenue-hero-grid" aria-label="核心交易金额">
+    <article class="revenue-card revenue-card--primary">
+        <div class="revenue-head">
+            <div class="revenue-label-group">
+                <span class="revenue-kicker">TODAY SETTLED</span>
+                <span class="revenue-title">今日已确认收款</span>
+            </div>
+            <i class="metric-icon metric-green layui-icon layui-icon-rmb"></i>
+        </div>
+        <div class="revenue-figure">
+            <span class="revenue-currency">¥</span>
+            <span id="todayMoney">0</span>
+        </div>
+        <div class="revenue-foot">仅统计今日状态为已支付 / 已通知完成的订单金额</div>
+    </article>
+
+    <article class="revenue-card revenue-card--total">
+        <div class="revenue-head">
+            <div class="revenue-label-group">
+                <span class="revenue-kicker">CUMULATIVE VOLUME</span>
+                <span class="revenue-title">历史累计收款总额</span>
+            </div>
+            <i class="metric-icon metric-purple layui-icon layui-icon-chart-screen"></i>
+        </div>
+        <div class="revenue-figure">
+            <span class="revenue-currency">¥</span>
+            <span id="countMoney">0</span>
+        </div>
+        <div class="revenue-foot">当前数据库账本内全部已完成交易累计汇总</div>
+    </article>
+</section>
+
+<section class="metric-grid" aria-label="订单笔数指标">
+    <article class="metric-card metric-blue">
+        <div class="metric-top">
+            <span class="metric-kicker">TODAY CREATED</span>
+            <i class="metric-icon layui-icon layui-icon-form"></i>
+        </div>
+        <strong class="metric-value" id="todayOrder">0</strong>
+        <span class="metric-label">今日创建总订单</span>
+    </article>
+
+    <article class="metric-card metric-green">
+        <div class="metric-top">
+            <span class="metric-kicker">TODAY PAID</span>
+            <i class="metric-icon layui-icon layui-icon-ok-circle"></i>
+        </div>
+        <strong class="metric-value" id="todaySuccessOrder">0</strong>
+        <span class="metric-label">今日成功笔数</span>
+    </article>
+
+    <article class="metric-card metric-red">
+        <div class="metric-top">
+            <span class="metric-kicker">TODAY EXPIRED</span>
+            <i class="metric-icon layui-icon layui-icon-close-fill"></i>
+        </div>
+        <strong class="metric-value" id="todayCloseOrder">0</strong>
+        <span class="metric-label">今日超时关闭</span>
+    </article>
+
+    <article class="metric-card metric-purple">
+        <div class="metric-top">
+            <span class="metric-kicker">ALL-TIME ORDERS</span>
+            <i class="metric-icon layui-icon layui-icon-list"></i>
+        </div>
+        <strong class="metric-value" id="countOrder">0</strong>
+        <span class="metric-label">历史订单总笔数</span>
+    </article>
+</section>
+
+<section class="content-card">
+    <header class="content-card-header">
+        <h2>运行环境与核心组件</h2>
+        <span>独立二进制内建探针自动检测</span>
+    </header>
+    <div class="spec-grid" role="region" aria-label="运行环境">
+        <div class="spec-item">
+            <span class="spec-key">主程序版本</span>
+            <span class="spec-val" id="ver">—</span>
+        </div>
+        <div class="spec-item">
+            <span class="spec-key">操作系统架构</span>
+            <span class="spec-val" id="OS">—</span>
+        </div>
+        <div class="spec-item">
+            <span class="spec-key">HTTP 服务引擎</span>
+            <span class="spec-val" id="SERVER">—</span>
+        </div>
+        <div class="spec-item">
+            <span class="spec-key">Go 运行时版本</span>
+            <span class="spec-val" id="GO_VERSION">—</span>
+        </div>
+        <div class="spec-item">
+            <span class="spec-key">路由与协议层</span>
+            <span class="spec-val" id="Framework">—</span>
+        </div>
+        <div class="spec-item">
+            <span class="spec-key">二维码编解码器</span>
+            <span class="spec-val" id="QR">—</span>
+        </div>
+        <div class="spec-item spec-item--wide">
+            <span class="spec-key">PostgreSQL 数据库</span>
+            <span class="spec-val" id="PostgreSQL">—</span>
+        </div>
+    </div>
+</section>
+
+<script>
+    $.post('admin/index/getMain', function (data) {
+        if (!data || data.code !== 1 || !data.data) return;
+        ['todayOrder', 'todaySuccessOrder', 'countOrder', 'todayCloseOrder', 'countMoney', 'todayMoney',
+         'GO_VERSION', 'OS', 'SERVER', 'PostgreSQL', 'Framework', 'ver', 'QR'].forEach(function (key) {
+            $('#' + key).html(data.data[key]);
+        });
+    });
+</script>

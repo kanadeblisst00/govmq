@@ -1,0 +1,100 @@
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">NOTIFICATION · SMTP</span>
+        <h1>邮件通知服务</h1>
+        <p>配置外部 SMTP 发信通道，用于接收访客在收银台提交的补单核实提醒。</p>
+    </div>
+</section>
+
+<div class="layui-form settings-layout" action="">
+    <section class="settings-section">
+        <div class="section-meta">
+            <h2>SMTP 传输服务器</h2>
+            <p>支持隐式 TLS（通常为 <code>465</code> 端口）与 STARTTLS 升级加密（通常为 <code>587</code> 端口），请按邮箱服务商文档选择对应模式。</p>
+        </div>
+        <div class="section-card">
+            <div class="field-grid-3">
+                <div>
+                    <label class="field-label" for="host">服务器主机 <small>host</small></label>
+                    <input type="text" id="host" lay-verify="required" placeholder="如 smtp.qq.com" autocomplete="off" class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="port">服务端口 <small>port</small></label>
+                    <input type="text" id="port" lay-verify="required" placeholder="如 465 或 587" autocomplete="off" class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="encryption">传输加密 <small>TLS</small></label>
+                    <select id="encryption">
+                        <option value="ssl">隐式 TLS（通常端口 465）</option>
+                        <option value="tls">STARTTLS（通常端口 587）</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="settings-section">
+        <div class="section-meta">
+            <h2>发件身份与认证凭据</h2>
+            <p>QQ 邮箱、163 邮箱等通常需填写独立生成的客户端 SMTP 授权码而非网页登录密码。已保存的授权码不会在前端回显。</p>
+        </div>
+        <div class="section-card">
+            <div class="field-grid-2 field-stack">
+                <div>
+                    <label class="field-label" for="from_name">发件人展示名称 <small>from_name</small></label>
+                    <input type="text" id="from_name" lay-verify="required" placeholder="例如 V免签收银通知" autocomplete="off" class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="from">发件人邮箱地址 <small>from</small></label>
+                    <input type="text" id="from" lay-verify="required" placeholder="例如 notify@example.com" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+
+            <div class="field-grid-2">
+                <div>
+                    <label class="field-label" for="user_name">SMTP 登录账号 <small>user_name</small></label>
+                    <input type="text" id="user_name" lay-verify="required" placeholder="通常与发件人邮箱相同" autocomplete="off" class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="password">密码 / 客户端授权码 <small>留空不修改</small></label>
+                    <input type="password" id="password" placeholder="留空保留已保存的密码或授权码" autocomplete="new-password" class="layui-input">
+                </div>
+            </div>
+
+            <div class="section-footer section-footer--end">
+                <button type="button" class="layui-btn" id="email-btn">保存 SMTP 配置</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    layui.use(['form','layer'], function(){
+        var table = layui.table,form = layui.form;
+
+        form.render();
+
+        $.post("admin/index/getEmail",function (data) {
+            if (data.code==1){
+                $('#host').val(data.host);
+                $('#port').val(data.port);
+                $('#encryption').val(data.encryption || 'ssl');
+                form.render('select');
+                $('#from_name').val(data.from_name);
+                $('#user_name').val(data.user_name);
+                $('#password').val('').attr('placeholder', data.passwordConfigured ? '已配置，留空保留原密码或授权码' : '请输入密码或授权码');
+                $('#from').val(data.from);
+            }
+        });
+        $('#email-btn').on('click',function(){
+            $.post('admin/index/setEmail',{host: $('#host').val(),port: $('#port').val(),encryption: $('#encryption').val(),from_name: $('#from_name').val(),user_name: $('#user_name').val(),password: $('#password').val(),from: $('#from').val()},function(res){
+                if(res.code == 1){
+                    $('#password').val('').attr('placeholder', '留空保留已保存的密码或授权码');
+                    layer.msg('修改成功');
+                }else{
+                    layer.msg(res.msg || '修改失败', {skin: 'govmq-message-danger'});
+                }
+            })
+        })
+    });
+</script>

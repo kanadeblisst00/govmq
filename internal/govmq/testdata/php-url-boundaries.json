@@ -1,0 +1,442 @@
+[
+    {
+        "text": "https://merchant.example/notify",
+        "valid": true
+    },
+    {
+        "text": "HTTP://MERCHANT.EXAMPLE:080/path",
+        "valid": true
+    },
+    {
+        "text": "HTTPS://merchant.example:00443/path",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:/path",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/中文",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example/?value=中文",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example/é",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example/?value=é",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example/",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example/?value=",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example/%E4%B8%AD%E6%96%87",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=%E4%B8%AD%E6%96%87",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/%zz",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=%zz",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/%00",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=%00",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/:",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=:",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/@",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=@",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/[",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=[",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/]",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=]",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/<",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=<",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/>",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=>",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/\"",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=\"",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/'",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value='",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/^",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=^",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/`",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=`",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/{",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value={",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/}",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=}",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/|",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=|",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/;",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=;",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/+",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=+",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/&",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=&",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/=",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value==",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example///other.example/path",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example/?value=//other.example/path",
+        "valid": true
+    },
+    {
+        "text": "https://example.c/notify",
+        "valid": true
+    },
+    {
+        "text": "https://example.c-/notify",
+        "valid": false
+    },
+    {
+        "text": "https://example.-com/notify",
+        "valid": false
+    },
+    {
+        "text": "https://example.0com/notify",
+        "valid": false
+    },
+    {
+        "text": "https://example.com./notify",
+        "valid": true
+    },
+    {
+        "text": "https://example.com../notify",
+        "valid": false
+    },
+    {
+        "text": "https://example.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/notify",
+        "valid": true
+    },
+    {
+        "text": "https://example.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/notify",
+        "valid": false
+    },
+    {
+        "text": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com/notify",
+        "valid": true
+    },
+    {
+        "text": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com/notify",
+        "valid": false
+    },
+    {
+        "text": "https://a-.com/notify",
+        "valid": false
+    },
+    {
+        "text": "https://-a.com/notify",
+        "valid": false
+    },
+    {
+        "text": "https://a_b.com/notify",
+        "valid": false
+    },
+    {
+        "text": "https://localhost/notify",
+        "valid": false
+    },
+    {
+        "text": "https://a.local/notify",
+        "valid": false
+    },
+    {
+        "text": "https://a.internal/notify",
+        "valid": false
+    },
+    {
+        "text": "https://a.localhost/notify",
+        "valid": false
+    },
+    {
+        "text": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/notify",
+        "valid": true
+    },
+    {
+        "text": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/notify",
+        "valid": false
+    },
+    {
+        "text": "https://8.8.8.8/notify",
+        "valid": true
+    },
+    {
+        "text": "https://127.0.0.1/notify",
+        "valid": false
+    },
+    {
+        "text": "https://2130706433/notify",
+        "valid": false
+    },
+    {
+        "text": "https://0177.0.0.1/notify",
+        "valid": false
+    },
+    {
+        "text": "https://0x7f.0.0.1/notify",
+        "valid": false
+    },
+    {
+        "text": "https://[2606:4700:4700::1111]/notify",
+        "valid": true
+    },
+    {
+        "text": "https://[::1]/notify",
+        "valid": false
+    },
+    {
+        "text": "https://[::ffff:8.8.8.8]/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:00080/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:000080/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:00443/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:000443/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:0000000000000000000000000000000080/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:81/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:65536/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:-80/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:+80/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:+080/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:+0080/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:+00443/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:80abc/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:443ab/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:80a/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:abc80/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:00+80/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:80:80/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:80.0/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:80e0/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:443.0/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:443e0/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:8e1/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:0x50/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:80]/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:80[/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:80@/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:80%/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:80!/notify",
+        "valid": true
+    },
+    {
+        "text": "https://merchant.example:0/notify",
+        "valid": false
+    },
+    {
+        "text": "https://merchant.example:/notify",
+        "valid": true
+    }
+]

@@ -1,0 +1,41 @@
+name: 代码与支付安全检查
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  GOPROXY: https://goproxy.cn,direct
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04-amd64
+    steps:
+      - name: 检出代码
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          SOURCE_URL: ${{ gitea.server_url }}/${{ gitea.repository }}.git
+          REVISION: ${{ gitea.sha }}
+          SOURCE_REF: ${{ gitea.ref }}
+        run: |
+          set -euo pipefail
+
+          git init .
+          git remote remove origin 2>/dev/null || true
+          git remote add origin "${SOURCE_URL}"
+          git -c credential.helper= \
+            -c 'credential.helper=!f() { printf "%s\n" "username=x-access-token" "password=$GITEA_TOKEN"; }; f' \
+            fetch --no-tags --depth=1 origin "${SOURCE_REF}"
+          git checkout --force --detach "${REVISION}"
+          git clean -ffdx
+          test "$(git rev-parse HEAD)" = "${REVISION}"
+
+      - name: 准备隔离检查依赖镜像
+        run: bash scripts/prepare-images.sh
+
+      - name: 构建并执行隔离回归检查
+        run: bash scripts/check.sh

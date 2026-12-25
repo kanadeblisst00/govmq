@@ -1,0 +1,17 @@
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+/vendor/
+/runtime/
+/bin/
+/coverage.out
+/public/cache/
+/public/uploads/
+/public/get_cookie/

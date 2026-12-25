@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="zh-cn">
+    <meta name="apple-mobile-web-app-capable" content="no" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <meta name="format-detection" content="telephone=no,email=no" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="white">
+    <meta name="renderer" content="webkit" />
+    <meta name="force-rendering" content="webkit" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-control" content="no-cache">
+    <meta http-equiv="Cache" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f8fa">
+    <title>微信安全收银台 · 扫码支付</title>
+    <link href="/css/mint-theme.css?v=20261125-fintech" rel="stylesheet">
+    <link href="pay.css?v=20261125-fintech" rel="stylesheet" media="screen">
+</head>
+
+<body>
+    <div class="pay-shell" id="body">
+        <header class="pay-header">
+            <a class="pay-brand" href="javascript:;" aria-label="V免签安全收银台">
+                <span class="pay-brand-mark">V</span>
+                <span>
+                    <strong>V免签</strong>
+                    <small>SECURE CHECKOUT</small>
+                </span>
+            </a>
+            <span class="secure-badge"><i></i>实时到账核验</span>
+        </header>
+
+        <main class="mod-ct">
+            <div class="checkout-heading">
+                <div class="checkout-channel">
+                    <span class="wechat-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M9.5 13.75 7 11.25l-1.4 1.4 3.9 3.9 8.9-8.9-1.4-1.4-7.5 7.5Z" fill="currentColor"/></svg>
+                    </span>
+                    <div>
+                        <strong>微信扫码支付</strong>
+                        <small>请核对实付金额并在有效期内完成付款</small>
+                    </div>
+                </div>
+                <span class="channel-tag">WeChat Pay</span>
+            </div>
+
+            <div class="state-banner state-banner--expired" id="timeOut"{{if not .Expired}} style="display: none;"{{end}}>
+                <strong>订单已过期关闭</strong>
+                <p>当前收款二维码已超过有效时限，请返回商户网站重新发起支付。</p>
+            </div>
+
+            <div id="orderbody"{{if .Expired}} style="display: none;"{{end}}>
+                {{if not .IsWechat}}
+                <div class="state-banner state-banner--expired">
+                    <strong>当前支付通道不可用</strong>
+                    <p>该订单所属支付方式已下线，请返回商户网站重新选择微信支付下单。</p>
+                </div>
+                {{else if ge .Order.State 1}}
+                <div class="state-banner state-banner--paid">
+                    <strong>收款已确认</strong>
+                    <p>系统已核实您的微信付款，正在为您自动跳回商户页面…</p>
+                </div>
+                {{else if not .Expired}}
+                <div class="amount-block">
+                    <div class="amount-caption">
+                        <span>应付实付金额</span>
+                        {{if ne .Order.Price .Order.ReallyPrice}}
+                        <span class="origin-price">原价 ¥{{.Order.Price}}</span>
+                        {{end}}
+                    </div>
+                    <div class="amount" id="money"><small>¥</small>{{.Order.ReallyPrice}}</div>
+                </div>
+
+                <div class="qrcode-img-wrapper" data-role="qrPayImgWrapper">
+                    <div data-role="qrPayImg" class="qrcode-img-area">
+                        <div class="ui-loading qrcode-loading" data-role="qrPayImgLoading" style="display: none;">加载中</div>
+                        <div class="qrcode-frame">
+                            <span class="qr-corner qr-corner--tl" aria-hidden="true"></span>
+                            <span class="qr-corner qr-corner--tr" aria-hidden="true"></span>
+                            <span class="qr-corner qr-corner--bl" aria-hidden="true"></span>
+                            <span class="qr-corner qr-corner--br" aria-hidden="true"></span>
+                            <img id="show-qrcode" alt="加载中..." src="/enQrcode?url={{.QRContent}}" width="210" height="210" style="display: block;">
+                            <img class="qrcode-center-logo" onclick="$(this).hide()" src="use_1.png" alt="微信">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="time-item">
+                    <div class="amount-warning" id="msg">
+                        <span>{{if ne .Order.Price .Order.ReallyPrice}}原定 {{.Order.Price}} 元已被并发占用，{{end}}请务必准确支付 <b>¥ {{.Order.ReallyPrice}}</b>，金额不符将无法自动到账</span>
+                    </div>
+                    <div class="countdown">
+                        <span class="countdown-label">支付剩余时间</span>
+                        <div class="countdown-pills">
+                            <strong id="hour_show">0时</strong>
+                            <i>:</i>
+                            <strong id="minute_show">00分</strong>
+                            <i>:</i>
+                            <strong id="second_show">00秒</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="open_app">
+                    <a id="wxpay" class="btn-open-app picture">保存收款码并复制实付金额</a>
+                </div>
+
+                <div class="payment-help">
+                    <span class="mobileTip">保存二维码后实付金额已自动复制，请在微信付款页粘贴金额。</span>
+                    <span>已完成付款但未自动跳转？</span>
+                    <a href="javascript:;" id="submitBd">提交补单核实 →</a>
+                </div>
+
+                <div class="tip">
+                    <div class="scan-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                    <div class="tip-text">
+                        <p><strong>打开微信 · 使用「扫一扫」</strong></p>
+                        {{if eq .Order.IsAuto 0}}
+                        <p>扫描上方定额二维码即可直接完成付款</p>
+                        {{else}}
+                        <p>扫码后请手动输入页面显示的 <b>{{.Order.ReallyPrice}}</b> 元</p>
+                        {{end}}
+                    </div>
+                </div>
+
+                <div class="detail" id="orderDetail">
+                    <dl class="detail-ct" id="desc" style="display: none;">
+                        <div class="detail-row">
+                            <dt>商品说明</dt>
+                            <dd>{{.Order.Param}}</dd>
+                        </div>
+                        <div class="detail-row">
+                            <dt>订单原价</dt>
+                            <dd class="mono">¥ {{.Order.Price}}</dd>
+                        </div>
+                        <div class="detail-row">
+                            <dt>商户单号</dt>
+                            <dd class="mono">{{.Order.PayID}}</dd>
+                        </div>
+                        <div class="detail-row">
+                            <dt>创建时间</dt>
+                            <dd class="mono">{{.Created}}</dd>
+                        </div>
+                        <div class="detail-row">
+                            <dt>当前状态</dt>
+                            <dd><span class="govmq-status govmq-status--warning">等待扫码支付</span></dd>
+                        </div>
+                    </dl>
+                    <a href="javascript:void(0)" class="arrow" onclick="aaa()">
+                        <span>查看订单账单明细</span>
+                        <i class="ico-arrow"></i>
+                    </a>
+                </div>
+                {{end}}
+            </div>
+        </main>
+
+        <footer class="foot">
+            <div class="inner">
+                <p>手机端访客可先将上方二维码保存至系统相册</p>
+                <p>随后打开微信「扫一扫」右上角选择相册识别完成付款</p>
+            </div>
+        </footer>
+    </div>
+    <div class="copyRight"></div>
+
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/clipboard.min.js"></script>
+    <script src="/layer/layer.js"></script>
+    <script src="/js/payment-status.js?v=20261009"></script>
+    <script src="/js/payment-actions.js?v=20261125"></script>
+    <script>
+    function aaa() {
+        if ($('#orderDetail').hasClass('detail-open')) {
+            $('#orderDetail .detail-ct').slideUp(240, function() {
+                $('#orderDetail').removeClass('detail-open');
+            });
+        } else {
+            $('#orderDetail .detail-ct').slideDown(240, function() {
+                $('#orderDetail').addClass('detail-open');
+            });
+        }
+    }
+
+    govmqStartPayment({{.Payment}});
+
+    govmqStartPaymentActions({
+        pending: {{.Pending}}, mobile: {{.Mobile}}, voice: {{.Voice}},
+        amount: {{.Order.ReallyPrice}}, orderId: {{.Order.OrderID}}
+    });
+
+    {{if .Mobile}}
+        $('.open_app').show();
+        $('.mobileTip').show();
+    {{end}}
+
+    $('#submitBd').on('click',function(){
+        layer.prompt({title: '请输入联系邮箱（不填请输入 0）', formType: 3}, function(email, index){
+            layer.close(index);
+            layer.load(3);
+            $.post('/submitBd',{orderId: {{.Order.OrderID}},email: email},function(res){
+                if(res.code == 1){
+                    layer.msg("提交补单成功，等待核实中",{time: 2000,icon: 1});
+                }else{
+                    layer.msg(res.msg,{time: 2000,icon: 2});
+                }
+                layer.closeAll('loading');
+            })
+        });
+    })
+
+    </script>
+</body>
+
+</html>

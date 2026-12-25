@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>登录 · V免签管理控制台</title>
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/mint-theme.css?v=20261125-fintech">
+    <link rel="stylesheet" href="/css/login.css?v=20261125-fintech">
+</head>
+<body>
+<main class="login-shell">
+    <section class="login-intro" aria-label="系统架构概览">
+        <div class="intro-content">
+            <a class="login-brand" href="javascript:;" aria-label="V免签">
+                <span class="login-brand-mark">V</span>
+                <span>
+                    <strong>V免签</strong>
+                    <small>MERCHANT CONSOLE · GO</small>
+                </span>
+            </a>
+
+            <div class="intro-copy">
+                <span class="intro-eyebrow">SELF-HOSTED WECHAT GATEWAY</span>
+                <h1>每一笔微信收款，<br>精确对账、即时触达。</h1>
+                <p>基于独立 Go 服务与 PostgreSQL 行级事务构建，集中管控收款二维码、差额金额锁定、监控端心跳与异步通知队列。</p>
+            </div>
+
+            <div class="ledger-preview" aria-hidden="true">
+                <div class="ledger-preview-head">
+                    <span class="preview-title">REALTIME SETTLEMENT PIPELINE</span>
+                    <span class="preview-pill"><i></i>ONLINE</span>
+                </div>
+                <div class="ledger-preview-row">
+                    <div>
+                        <strong>微信扫码实付锁定</strong>
+                        <span>差额占用池自动分配唯一金额</span>
+                    </div>
+                    <b class="preview-amount">¥ 19.98</b>
+                </div>
+                <div class="ledger-preview-row">
+                    <div>
+                        <strong>监控端推送幂等入账</strong>
+                        <span>HMAC-SHA256 / MD5 签名校验</span>
+                    </div>
+                    <code class="preview-code">TRADE_SUCCESS</code>
+                </div>
+            </div>
+
+            <ul class="intro-features">
+                <li>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.67 5.83 8.12 14.38 3.33 9.58"/></svg>
+                    <span>防暴力破解限流与独立会话 CSRF 防护</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.67 5.83 8.12 14.38 3.33 9.58"/></svg>
+                    <span>定额码优先匹配与无金额收款码自动回退</span>
+                </li>
+            </ul>
+
+            <div class="intro-status">
+                <i></i>
+                <span>受保护的管理连接已就绪 · Standalone Go Engine</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="login-panel">
+        <form class="login-card" method="post" action="javascript:login();" novalidate>
+            <div class="mobile-brand">
+                <span>V</span>
+                <div>
+                    <strong>V免签</strong>
+                    <small>MERCHANT CONSOLE</small>
+                </div>
+            </div>
+
+            <header>
+                <span class="card-eyebrow">ADMIN AUTHENTICATION</span>
+                <h2>登录管理中心</h2>
+                <p>输入管理员凭据以进入收款与订单控制台。</p>
+            </header>
+
+            <div class="field">
+                <label for="user">管理员账号</label>
+                <div class="input-wrap">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg>
+                    <input type="text" name="user" id="user" autocomplete="username" placeholder="请输入管理员账号" autofocus>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="pass">登录密码</label>
+                <div class="input-wrap">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2Z"/></svg>
+                    <input type="password" name="pass" id="pass" autocomplete="current-password" placeholder="请输入登录密码">
+                    <button class="password-toggle" type="button" aria-label="显示密码">显示</button>
+                </div>
+            </div>
+
+            <button id="loginButton" class="submit-button" type="submit">
+                <span>安全登录</span>
+                <b aria-hidden="true">→</b>
+            </button>
+
+            <div id="result" class="form-message" role="status" aria-live="polite">
+                <span id="msg"></span>
+            </div>
+
+            <p class="login-note">系统已启用登录频率保护，连续输错将触发临时冷却锁定。</p>
+        </form>
+    </section>
+</main>
+
+<script src="/js/jquery.min.js"></script>
+<script>
+    var loginEndpoint = '__ADMIN_LOGIN_PATH__';
+    var panelEndpoint = '__ADMIN_PANEL_PATH__';
+
+    $('.password-toggle').on('click', function () {
+        var input = $('#pass');
+        var visible = input.attr('type') === 'text';
+        input.attr('type', visible ? 'password' : 'text');
+        $(this).text(visible ? '显示' : '隐藏').attr('aria-label', visible ? '显示密码' : '隐藏密码');
+    });
+
+    function showMessage(message, isError) {
+        $('#result').toggleClass('is-error', !!isError).toggleClass('is-success', !isError).find('#msg').text(message);
+    }
+
+    function login() {
+        var user = $.trim($('#user').val());
+        var pass = $('#pass').val();
+        if (!user || !pass) {
+            showMessage('请输入账号和密码', true);
+            return;
+        }
+        $('#loginButton').prop('disabled', true).addClass('is-loading').find('span').text('正在验证');
+        $.post(loginEndpoint, {user: user, pass: pass})
+            .done(function (data) {
+                if (data.code === 1) {
+                    showMessage('验证成功，正在进入管理中心…', false);
+                    window.setTimeout(function () { window.location.href = panelEndpoint; }, 350);
+                } else {
+                    showMessage(data.msg || '登录失败，请重试', true);
+                }
+            })
+            .fail(function (xhr) {
+                var message = xhr.status === 429 && xhr.responseJSON ? xhr.responseJSON.msg : '';
+                showMessage(message || (xhr.status === 404 ? '服务路由未配置，请检查代理地址和启动配置' : '暂时无法连接服务，请检查运行环境'), true);
+            })
+            .always(function () {
+                $('#loginButton').prop('disabled', false).removeClass('is-loading').find('span').text('安全登录');
+            });
+    }
+</script>
+</body>
+</html>

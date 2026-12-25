@@ -1,0 +1,291 @@
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">CONFIGURATION · MERCHANT</span>
+        <h1>系统与商户参数</h1>
+        <p>配置商户参数、收款码与风控规则，或单独修改管理员账号和密码。</p>
+    </div>
+</section>
+
+<div class="layui-form settings-layout" action="">
+    <section class="settings-section">
+        <div class="section-meta">
+            <h2>商户身份与默认收款码</h2>
+            <p>商户下单接口通过 <code>pid</code> 与通讯密钥校验签名（支持 MD5 与 HMAC-SHA256）。未匹配到定额收款码时将自动回退至此处上传的无金额微信码。</p>
+        </div>
+        <div class="section-card">
+            <div class="field-grid-2 field-stack">
+                <div>
+                    <label class="field-label" for="pid">商户 ID <small>pid · 必填</small></label>
+                    <input type="text" id="pid" lay-verify="required" placeholder="例如 1000" autocomplete="off" class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="close">订单有效期 <small>分钟 · 必填</small></label>
+                    <input type="number" id="close" lay-verify="required" placeholder="创建后多少分钟失效，建议 5" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+
+            <div class="field-stack">
+                <label class="field-label" for="key">通讯密钥 <small>key · 商户与监控端共用</small></label>
+                <input type="text" id="key" lay-verify="required" placeholder="请输入高强度通讯密钥" autocomplete="off" class="layui-input">
+                <p class="field-hint">修改通讯密钥后，需同步更新商户网站配置并重新绑定收款监控端。</p>
+            </div>
+
+            <div class="field-stack">
+                <label class="field-label">默认无金额微信收款码 <small>wxpay</small></label>
+                <div class="layui-upload qr-upload-zone">
+                    <div class="qr-preview-box">
+                        <img class="layui-upload-img" id="wximg" alt="默认微信收款码预览">
+                        <span class="qr-preview-empty">暂未配置<br>无金额收款码</span>
+                    </div>
+                    <div class="qr-upload-meta">
+                        <button type="button" class="layui-btn layui-btn-primary" id="wxup">
+                            <i class="layui-icon layui-icon-upload-drag"></i>上传微信无金额二维码
+                        </button>
+                        <p>请上传微信【二维码收款】保存的原始无固定金额图片。系统将在浏览器或服务端自动提取收款链接并重新渲染标准码图。</p>
+                        <p id="wxcs"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="settings-section">
+        <div class="section-meta">
+            <h2>风控限流与补单提醒</h2>
+            <p>按访客客户端 IP 限制并发未支付订单与补单频率，防止恶意占单耗尽差额金额池。留空或填 <code>0</code> 表示不限制。</p>
+        </div>
+        <div class="section-card">
+            <div class="field-grid-3 field-stack">
+                <div>
+                    <label class="field-label" for="timeInterval">下单冷却间隔 <small>秒</small></label>
+                    <input type="text" id="timeInterval" placeholder="无限制留空" autocomplete="off" class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="payNum">单 IP 待付上限 <small>笔</small></label>
+                    <input type="text" id="payNum" placeholder="无限制留空" autocomplete="off" class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="bdNum">单 IP 补单上限 <small>次</small></label>
+                    <input type="text" id="bdNum" placeholder="无限制留空" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+
+            <div class="field-stack">
+                <label class="field-label" for="email">补单通知接收邮箱 <small>可选</small></label>
+                <input type="text" id="email" placeholder="留空则不发送补单提醒邮件，需配合「邮箱设置」使用" autocomplete="off" class="layui-input">
+            </div>
+
+            <div class="section-footer section-footer--end">
+                <button type="button" class="layui-btn" onclick="save()">保存商户与微信收款配置</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="settings-section">
+        <div class="section-meta">
+            <h2>管理员账号与密码</h2>
+            <p>修改前请先保存其他设置。修改成功后，所有设备都需要重新登录。</p>
+        </div>
+        <form class="section-card" method="post" action="/admin/index/changeCredentials" onsubmit="event.preventDefault(); saveCredentials(this)">
+            <div class="field-grid-2 field-stack">
+                <div>
+                    <label class="field-label" for="user">管理员账号 <small>3–32 位英文字母或数字</small></label>
+                    <input type="text" id="user" name="user" autocomplete="username" required maxlength="32" pattern="[A-Za-z0-9]{3,32}" class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="currentPassword">当前密码 <small>必填</small></label>
+                    <input type="password" id="currentPassword" name="currentPassword" autocomplete="current-password" required placeholder="输入当前密码验证身份" class="layui-input">
+                </div>
+            </div>
+            <div class="field-grid-2">
+                <div>
+                    <label class="field-label" for="newPassword">新密码 <small>6–72 字节</small></label>
+                    <input type="password" id="newPassword" name="newPassword" autocomplete="new-password" placeholder="仅修改账号时留空" class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="confirmPassword">确认新密码</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="再次输入新密码" class="layui-input">
+                </div>
+            </div>
+            <div class="section-footer">
+                <span class="form-help">只保存管理员账号和密码。</span>
+                <button type="submit" class="layui-btn" id="saveCredentialsButton">保存并重新登录</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<script>
+    var settingsView = {image: $('#wximg')[0], selection: 0, revision: 0, reading: 0, decoding: false};
+
+    function currentSettings(view) {
+        return view === settingsView && view.image === $('#wximg')[0];
+    }
+
+    function setWxPayPreview(value) {
+        settingsView.revision++;
+        var content = value || '';
+        var image = $('#wximg').data('pay-url', content);
+        if (content) image.attr('src', 'enQrcode?url=' + encodeURIComponent(content));
+        else image.removeAttr('src');
+    }
+
+    function mountSettings(view) {
+        if (!currentSettings(view)) return;
+        var form = layui.form;
+        var upload = layui.upload;
+
+        var uploadInst = upload.render({
+            elem: '#wxup'
+            ,url: 'admin/qr/decode', headers: govmqCsrfHeaders()
+            ,auto: false
+            ,choose: function(obj){
+                var selection = ++view.selection;
+                view.decoding = true;
+                obj.preview(function(index, file, result){
+                    if (!currentSettings(view) || selection !== view.selection) return;
+                    govmqDecodeQr(file, result, 'setting', function (value, preview, error) {
+                        if (!currentSettings(view) || selection !== view.selection) return;
+                        view.decoding = false;
+                        if (value) {
+                            setWxPayPreview(value);
+                            layer.msg('处理成功');
+                        } else if (error) {
+                            layer.msg(govmqEscapeHtml(error));
+                        } else {
+                            layer.alert('处理失败，可以先用二维码识别工具提取内容后重新生成二维码再上传。', {skin: 'govmq-dialog-danger'});
+                        }
+                    });
+                });
+            }
+            ,done: function (res) {
+                if (!currentSettings(view)) return;
+                if (res.code === -1) {
+                    return layer.msg('上传失败', {skin: 'govmq-message-danger'});
+                }
+                if (res.data === '') {
+                    return layer.msg('请上传微信无金额收款二维码', {skin: 'govmq-message-danger'});
+                }
+                setWxPayPreview(res.data);
+                layer.msg('处理成功');
+            }
+            ,error: function () {
+                if (!currentSettings(view)) return;
+                layer.msg('上传失败', {skin: 'govmq-message-danger'});
+                var demoText = $('#wxcs');
+                demoText.html('<span class="govmq-status govmq-status--danger">上传失败</span> <a class="layui-btn layui-btn-xs wxcs">重试</a>');
+                demoText.find('.wxcs').on('click', function () {
+                    uploadInst.upload();
+                });
+            }
+        });
+
+        form.render();
+        getState();
+    }
+    layui.use(['form','layer','upload'], mountSettings.bind(null, settingsView));
+
+    function saveCredentials(form) {
+        var view = settingsView;
+        if (view.savingCredentials) return;
+        var user = $('#user').val(), current = $('#currentPassword').val();
+        var next = $('#newPassword').val(), confirm = $('#confirmPassword').val();
+        if (!/^[A-Za-z0-9]{3,32}$/.test(user)) return layer.msg('账号应为 3–32 位英文字母或数字');
+        if (!current) return layer.msg('请输入当前密码');
+        if (next !== confirm) return layer.msg('两次输入的新密码不一致');
+        if (user === view.user && (!next || next === current)) return layer.msg('请修改管理员账号或设置不同的新密码');
+
+        view.savingCredentials = true;
+        var button = $('#saveCredentialsButton').prop('disabled', true);
+        $.post(form.action, {user: user, currentPassword: current, newPassword: next, confirmPassword: confirm})
+            .done(function (data) {
+                if (data && data.code === 1) {
+                    view.signedOut = true;
+                    form.reset();
+                    layer.msg('管理员凭据已更新，请重新登录', {skin: 'govmq-message-success'});
+                    // The protected panel redirects to the configured login path.
+                    window.setTimeout(function () { window.location.reload(); }, 900);
+                } else if (currentSettings(view)) {
+                    layer.msg(govmqEscapeHtml(data && data.msg || '保存失败，请重试'), {skin: 'govmq-message-danger'});
+                }
+            })
+            .fail(function (xhr) {
+                if (!currentSettings(view)) return;
+                if (xhr.status === 401) return window.location.reload();
+                layer.msg(govmqEscapeHtml(xhr.responseJSON && xhr.responseJSON.msg || '无法确认保存结果，请刷新后核对'), {skin: 'govmq-message-danger'});
+            })
+            .always(function () {
+                if (!view.signedOut) {
+                    view.savingCredentials = false;
+                    button.prop('disabled', false);
+                }
+            });
+    }
+
+    function save() {
+        var view = settingsView, revision = view.revision;
+        if (view.decoding) return layer.msg('请等待收款码识别完成后再保存');
+        var key = $('#key').val();
+        var close = $('#close').val();
+        var pid = $('#pid').val();
+        var email = $('#email').val();
+        var timeInterval = $.trim($('#timeInterval').val()) || '0';
+        var payNum = $.trim($('#payNum').val()) || '0';
+        var bdNum = $.trim($('#bdNum').val()) || '0';
+        var wximg = $('#wximg').data('pay-url') || '';
+        var pattern = /^[0-9]*$/;
+
+        if (pid === '') {
+            return layer.msg('请输入商户ID', {skin: 'govmq-message-danger'});
+        }
+        if (!pattern.test(pid)) {
+            return layer.msg('商户ID必须是数字', {skin: 'govmq-message-danger'});
+        }
+        if (key === '') {
+            return layer.msg('请输入通讯密钥', {skin: 'govmq-message-danger'});
+        }
+        if (close === '') {
+            return layer.msg('请输入创建订单几分钟后失效', {skin: 'govmq-message-danger'});
+        }
+
+        $.post('admin/index/saveSetting', {
+            key: key,
+            close: close,
+            wxpay: wximg,
+            pid: pid,
+            email: email,
+            timeInterval: timeInterval,
+            payNum: payNum,
+            bdNum: bdNum
+        }, function (data) {
+            if (!currentSettings(view)) return;
+            if (data.code === 1 && revision === view.revision && !view.decoding) {
+                getState();
+            }
+            layer.msg(data.msg, {skin: data.code === 1 ? 'govmq-message-success' : 'govmq-message-danger'});
+        });
+    }
+
+    function getState(){
+        var view = settingsView, request = ++view.reading, revision = view.revision;
+        $.post('admin/index/getSettings', function (data) {
+            if (!currentSettings(view) || request !== view.reading || data.code !== 1) {
+                return;
+            }
+
+            if (view.user === undefined) {
+                view.user = data.data.user;
+                $('#user').val(view.user);
+            }
+            $('#key').val(data.data.key);
+            $('#close').val(data.data.close);
+            $('#pid').val(data.data.pid);
+            $('#email').val(data.data.email);
+            $('#timeInterval').val(data.data.timeInterval);
+            $('#payNum').val(data.data.payNum);
+            $('#bdNum').val(data.data.bdNum);
+            if (revision === view.revision) setWxPayPreview(data.data.wxpay);
+            layui.form.render();
+        });
+    }
+</script>

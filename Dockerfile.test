@@ -1,0 +1,10 @@
+ARG GO_IMAGE=golang:1.27.2-alpine
+FROM ${GO_IMAGE} AS test
+ARG GOPROXY=https://proxy.golang.org,direct
+ENV GOPROXY=${GOPROXY} GOTOOLCHAIN=auto
+RUN apk add --no-cache gcc musl-dev nodejs
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go version && go mod download && go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o /govmq ./cmd/govmq

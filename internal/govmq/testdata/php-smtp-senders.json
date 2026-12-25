@@ -1,0 +1,50 @@
+[
+    {
+        "raw": "sender@example.test",
+        "from": "sender@example.test",
+        "user": " sender@example.test ",
+        "password": " secret with spaces "
+    },
+    {
+        "raw": " sender@example.test",
+        "from": "sender@example.test",
+        "user": " sender@example.test ",
+        "password": " secret with spaces "
+    },
+    {
+        "raw": "sender@example.test ",
+        "from": "sender@example.test",
+        "user": " sender@example.test ",
+        "password": " secret with spaces "
+    },
+    {
+        "raw": "\tsender@example.test\t",
+        "from": "sender@example.test",
+        "user": " sender@example.test ",
+        "password": " secret with spaces "
+    },
+    {
+        "raw": "\r\nsender@example.test\r\n",
+        "from": "sender@example.test",
+        "user": " sender@example.test ",
+        "password": " secret with spaces "
+    },
+    {
+        "raw": "\u000b sender@example.test \u000b",
+        "from": "sender@example.test",
+        "user": " sender@example.test ",
+        "password": " secret with spaces "
+    },
+    {
+        "raw": "\u0000sender@example.test\u0000",
+        "from": "sender@example.test",
+        "user": " sender@example.test ",
+        "password": " secret with spaces "
+    },
+    {
+        "raw": " \t\r\nsender@example.test \r\n\t",
+        "from": "sender@example.test",
+        "user": " sender@example.test ",
+        "password": " secret with spaces "
+    }
+]

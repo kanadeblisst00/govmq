@@ -1,0 +1,128 @@
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">DEVELOPER DOCS · API REFERENCE</span>
+        <h1>商户接入与监控协议规范</h1>
+        <p>完整兼容标准易支付 / 码支付签名协议，同时支持 MD5 与 HMAC-SHA256 验签模式。</p>
+    </div>
+</section>
+
+<section class="api-overview-grid" aria-label="核心接口速览">
+    <div class="api-endpoint-card">
+        <span class="http-method http-method--post">POST / GET</span>
+        <strong>/createOrder</strong>
+        <span>创建订单（支持 JSON 返回二维码）</span>
+    </div>
+    <div class="api-endpoint-card">
+        <span class="http-method http-method--get">GET CALLBACK</span>
+        <strong>notify_url / return_url</strong>
+        <span>异步确认与前台跳回验签通知</span>
+    </div>
+    <div class="api-endpoint-card">
+        <span class="http-method http-method--post">POST / GET</span>
+        <strong>/appHeart · /appPush</strong>
+        <span>监控端在线心跳与实收金额上报</span>
+    </div>
+</section>
+
+<div class="layui-collapse" lay-filter="test">
+    <div class="layui-colla-item">
+        <h2 class="layui-colla-title">1. 发起支付请求（网页收银台与 JSON 接口）</h2>
+        <div class="layui-colla-content layui-show">
+            <div class="api-meta-bar">
+                <span class="http-method http-method--post">POST / GET</span>
+                <code>https://服务器域名/createOrder</code>
+            </div>
+
+            <div class="api-callout">
+                <p><strong>请求参数拼接示例：</strong></p>
+                <p><code>pid={商户ID}&amp;type=wxpay&amp;out_trade_no={商户订单号}&amp;notify_url={异步通知地址}&amp;return_url={同步跳转地址}&amp;name={商品名称}&amp;money={金额}&amp;sitename={网站名称}&amp;sign={签名字符串}&amp;sign_type=MD5</code></p>
+                <p>传入 <code>isHtml=0</code>（调用 <code>/createOrder</code>）时返回 JSON 结构，其中 <code>data.qrCode</code>（及兼容字段 <code>data.payUrl</code>）可直接用于渲染微信收款二维码；回调地址须为公网 HTTPS 地址。</p>
+            </div>
+
+            <div class="table-scroll api-table-scroll" tabindex="0" role="region" aria-label="发起支付接口参数表">
+                <table class="layui-table">
+                    <thead>
+                    <tr><th>字段名</th><th>变量名</th><th>必填</th><th>类型</th><th>示例值</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>商户 ID</td><td><code>pid</code></td><td>是</td><td>Int</td><td><code>1001</code></td><td>后台「系统设置」配置的商户 ID</td></tr>
+                    <tr><td>支付方式</td><td><code>type</code></td><td>是</td><td>String</td><td><code>wxpay</code></td><td>当前固定传入 <code>wxpay</code>（微信支付）</td></tr>
+                    <tr><td>商户订单号</td><td><code>out_trade_no</code></td><td>是</td><td>String</td><td><code>20261125151343349</code></td><td>商户侧唯一单号，最长 255 字符</td></tr>
+                    <tr><td>异步通知地址</td><td><code>notify_url</code></td><td>是</td><td>String</td><td><code>https://shop.example.com/notify</code></td><td>服务端异步回调公网 HTTPS 地址</td></tr>
+                    <tr><td>同步跳转地址</td><td><code>return_url</code></td><td>是</td><td>String</td><td><code>https://shop.example.com/return</code></td><td>付款完成后浏览器自动跳回地址</td></tr>
+                    <tr><td>商品名称</td><td><code>name</code></td><td>是</td><td>String</td><td><code>年度会员订阅</code></td><td>收银台订单详情展示名称</td></tr>
+                    <tr><td>订单金额</td><td><code>money</code></td><td>是</td><td>String</td><td><code>19.99</code></td><td>单位：元，最多两位小数</td></tr>
+                    <tr><td>站点名称</td><td><code>sitename</code></td><td>是</td><td>String</td><td><code>示例商城</code></td><td>与商品名称组合写入订单备注参数</td></tr>
+                    <tr><td>返回模式</td><td><code>isHtml</code></td><td>否</td><td>Int</td><td><code>1</code> 或 <code>0</code></td><td>默认 <code>1</code> 跳转收银台；传 <code>0</code> 返回 JSON</td></tr>
+                    <tr><td>签名字符串</td><td><code>sign</code></td><td>是</td><td>String</td><td><code>202cb962ac59075b964b07152d234b70</code></td><td>按参数名 ASCII 升序拼接验签</td></tr>
+                    <tr><td>签名算法</td><td><code>sign_type</code></td><td>是</td><td>String</td><td><code>MD5</code></td><td>支持 <code>MD5</code> 或 <code>HMAC-SHA256</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre class="layui-code layui-box layui-code-view" lay-title="PHP 发起支付请求示例"><h3 class="layui-code-h3">PHP 发起支付请求示例<a href="javascript:;">PHP</a></h3><ol class="layui-code-ol"><li>$zzcode_id  = "1000";                       // 后台配置的商户 ID</li><li>$zzcode_key = "AMEQ6D96SADsE545413419MuS";  // 后台配置的通讯密钥</li><li>$parameter = array(</li><li>    "pid"          =&gt; $zzcode_id,</li><li>    "type"         =&gt; "wxpay",</li><li>    "notify_url"   =&gt; "https://shop.example.com/notify.php",</li><li>    "return_url"   =&gt; "https://shop.example.com/return.php",</li><li>    "out_trade_no" =&gt; "20261125203427207",</li><li>    "name"         =&gt; "VIP会员",</li><li>    "money"        =&gt; "1.00",</li><li>    "sitename"     =&gt; "示例商城",</li><li>);</li><li>ksort($parameter);</li><li>reset($parameter);</li><li>$sign = "";</li><li>$urls = "";</li><li>foreach ($parameter as $key =&gt; $val) {</li><li>    if ($key === "sign" || $key === "sign_type") continue;</li><li>    if ($sign !== "") {</li><li>        $sign .= "&amp;";</li><li>        $urls .= "&amp;";</li><li>    }</li><li>    $sign .= "$key=$val";</li><li>    $urls .= "$key=" . urlencode($val);</li><li>}</li><li>$query = $urls . "&amp;sign=" . md5($sign . $zzcode_key) . "&amp;sign_type=MD5";</li><li>header("Location: https://pay.example.com/createOrder?{$query}");</li></ol></pre>
+        </div>
+    </div>
+
+    <div class="layui-colla-item">
+        <h2 class="layui-colla-title">2. 支付结果回调通知与验签</h2>
+        <div class="layui-colla-content">
+            <div class="api-meta-bar">
+                <span class="http-method http-method--get">GET</span>
+                <code>notify_url（服务端异步通知）</code>
+                <code>return_url（浏览器同步跳转）</code>
+            </div>
+
+            <div class="api-callout">
+                <p><strong>幂等与响应要求：</strong>收款确认后系统后台异步队列向商户 <code>notify_url</code> 发起 HTTP GET 通知。商户验证签名与金额无误后，必须输出纯文本 <code>success</code>（7 个字符）；若返回非 <code>success</code>，队列将按退避策略自动重试，请务必在业务侧做好订单状态幂等去重。</p>
+            </div>
+
+            <div class="table-scroll api-table-scroll" tabindex="0" role="region" aria-label="支付结果通知参数表">
+                <table class="layui-table">
+                    <thead>
+                    <tr><th>字段名</th><th>变量名</th><th>必填</th><th>类型</th><th>示例值</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>商户 ID</td><td><code>pid</code></td><td>是</td><td>Int</td><td><code>1001</code></td><td>商户唯一标识</td></tr>
+                    <tr><td>云端订单号</td><td><code>trade_no</code></td><td>是</td><td>String</td><td><code>20261125151343349021</code></td><td>V免签内部云端流水号</td></tr>
+                    <tr><td>商户订单号</td><td><code>out_trade_no</code></td><td>是</td><td>String</td><td><code>20261125151343349</code></td><td>下单时传入的商户单号</td></tr>
+                    <tr><td>支付方式</td><td><code>type</code></td><td>是</td><td>String</td><td><code>wxpay</code></td><td>固定返回 <code>wxpay</code></td></tr>
+                    <tr><td>商品名称</td><td><code>name</code></td><td>是</td><td>String</td><td><code>年度会员订阅</code></td><td>原样回传商品名</td></tr>
+                    <tr><td>订单金额</td><td><code>money</code></td><td>是</td><td>String</td><td><code>19.99</code></td><td>商户下单原定金额</td></tr>
+                    <tr><td>交易状态</td><td><code>trade_status</code></td><td>是</td><td>String</td><td><code>TRADE_SUCCESS</code></td><td>支付成功固定标识</td></tr>
+                    <tr><td>签名字符串</td><td><code>sign</code></td><td>是</td><td>String</td><td><code>202cb962ac59075b964b07152d234b70</code></td><td>与下单一致的签名结果</td></tr>
+                    <tr><td>签名算法</td><td><code>sign_type</code></td><td>是</td><td>String</td><td><code>MD5</code></td><td>跟随创建订单时的签名算法</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre class="layui-code layui-box layui-code-view" lay-title="PHP 回调验签示例"><h3 class="layui-code-h3">PHP 回调验签示例<a href="javascript:;">PHP</a></h3><ol class="layui-code-ol"><li>$data = $_POST ? $_POST : $_GET;</li><li>ksort($data);</li><li>reset($data);</li><li>$zzcode_key = "这里填写后台通讯密钥";</li><li>$sign = "";</li><li>foreach ($data as $key =&gt; $val) {</li><li>    if ($key === "sign" || $key === "sign_type") continue;</li><li>    if ($sign !== "") $sign .= "&amp;";</li><li>    $sign .= "$key=$val";</li><li>}</li><li>if (!hash_equals(md5($sign . $zzcode_key), (string)($data["sign"] ?? ""))) {</li><li>    exit("fail");</li><li>}</li><li>// 校验 $data["out_trade_no"] 与 $data["money"] 并执行幂等发货</li><li>exit("success");</li></ol></pre>
+        </div>
+    </div>
+
+    <div class="layui-colla-item">
+        <h2 class="layui-colla-title">3. 监控端上报接口规范（心跳与收款推送）</h2>
+        <div class="layui-colla-content">
+            <div class="api-callout">
+                <p><strong>监控协议 v2</strong>　所有请求使用 GET 或 POST，必须提交 sign_version=2、sign_type=HMAC-SHA256、t 和 sign。时间戳支持 10 位秒或 13 位毫秒，与服务端相差不超过五分钟。</p>
+                <p>使用通讯密钥对以下紧凑 JSON 字符串数组的 UTF-8 字节计算 HMAC-SHA256，sign 为小写十六进制。</p>
+            </div>
+            <h3>心跳与状态</h3>
+            <pre>["govmq-monitor","2","/appHeart","时间戳"]
+["govmq-monitor","2","/getState","时间戳"]</pre>
+            <p>心跳记录最近在线时间。查询状态返回 lastheart、lastpay 和 jkstate。</p>
+            <h3>微信收款推送</h3>
+            <pre>["govmq-monitor","2","/appPush","时间戳","1","原始金额","订单备注或空串","event_id"]</pre>
+            <p>收款字段按 type、price、transMemo、event_id 排列。每笔交易使用稳定唯一编号。首次未匹配也会记录，重试必须沿用同一编号和相同金额、备注。订单通知最多自动尝试 8 次。</p>
+        </div>
+    </div>
+</div>
+<script>
+    layui.use(['element','code'], function(){
+        var element = layui.element;
+        layui.element.render();
+        layui.code({
+            about: false
+        });
+    });
+</script>

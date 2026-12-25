@@ -1,0 +1,195 @@
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">TRANSACTIONS · LEDGER</span>
+        <h1>交易订单流水</h1>
+        <p>检索平台全部收款订单，查看差额匹配金额与回调状态，支持人工确认补单与过期记录清理。</p>
+    </div>
+</section>
+
+<section class="ledger-surface">
+    <div class="layui-form ledger-toolbar" action="">
+        <div class="ledger-filters">
+            <div class="filter-group">
+                <label for="state">订单状态</label>
+                <div class="filter-select-wrap">
+                    <select id="state" lay-verify="required" lay-filter="state">
+                        <option value="">全部状态</option>
+                        <option value="0">待支付</option>
+                        <option value="1">已完成</option>
+                        <option value="2">已收款，通知未完成</option>
+                        <option value="-1">已过期</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-search-wrap">
+                <input type="text" id="orderId" placeholder="搜索商户单号、云端单号或参数…" autocomplete="off" class="layui-input">
+            </div>
+            <button type="button" class="layui-btn layui-btn-normal" id="search" aria-label="搜索订单">
+                <i class="layui-icon">&#xe615;</i><span>查询流水</span>
+            </button>
+        </div>
+    </div>
+
+    <script type="text/html" id="toolbarDemo">
+        <div class="layui-btn-container">
+            <button class="layui-btn layui-btn-sm layui-btn-danger" lay-event="delGq">清理过期订单（每批 200 笔）</button>
+            <button class="layui-btn layui-btn-sm layui-btn-danger" lay-event="delLast">清理七天前已过期或已完成订单</button>
+        </div>
+    </script>
+
+    <table id="demo" lay-filter="test"></table>
+</section>
+
+<script type="text/html" id="barDemo">
+    <a class="layui-btn layui-btn-xs" lay-event="bd">补单</a>
+    <a class="layui-btn layui-btn-xs layui-btn-primary" lay-event="info">详情</a>
+    <a class="layui-btn layui-btn-xs layui-btn-danger" lay-event="del">删除</a>
+</script>
+
+<script>
+
+    function orderListWhere() {
+        return {
+            state: $("#state").val(),
+            orderId: $('#orderId').val()
+        };
+    }
+
+    var myTable, table, form;
+    layui.use(['form','table','laydate'], function(){
+        table = layui.table;
+        form = layui.form;
+
+        myTable = table.render({
+            elem: '#demo'
+            ,url: 'admin/index/getOrders'
+            ,toolbar: '#toolbarDemo'
+            ,where: orderListWhere()
+            ,cols: [[
+                {field: 'create_date', title: '创建时间', minWidth: 148, templet: function(d){
+                        return '<span class="mono">' + govmqFormatTime(d.create_date) + '</span>';
+                    }
+                },
+                {field: 'pay_id', title: '商户单号', minWidth: 145, templet: function(d){ return '<span class="mono">' + govmqEscapeHtml(d.pay_id) + '</span>'; }},
+                {field: 'order_id', title: '云端订单号', minWidth: 150, templet: function(d){ return '<span class="mono">' + govmqEscapeHtml(d.order_id) + '</span>'; }},
+                {field: 'price', title: '原定金额', width: 96, align:'right', templet: function(d){ return '<span class="mono">¥ ' + govmqEscapeHtml(d.price) + '</span>'; }},
+                {field: 'really_price', title: '实付金额', width: 96, align:'right', templet: function(d){ return '<strong class="mono">¥ ' + govmqEscapeHtml(d.really_price) + '</strong>'; }},
+                {field: 'state', title: '订单状态', width: 154, templet: function(d){
+                        if (d.state=="2"){
+                            if (d.notify_status === 'failed') return '<span class="govmq-status govmq-status--danger">已收款，通知失败</span>';
+                            if (d.notify_status === 'sending') return '<span class="govmq-status govmq-status--warning">已收款，通知中</span>';
+                            if (d.notify_status === 'pending') return '<span class="govmq-status govmq-status--warning">已收款，待通知</span>';
+                            return '<span class="govmq-status govmq-status--danger">已收款，请核对通知</span>';
+                        }else if (d.state=="1"){
+                            return '<span class="govmq-status govmq-status--success">完成</span>';
+                        }else if (d.state=="0"){
+                            return '<span class="govmq-status govmq-status--warning">待支付</span>';
+                        }else if (d.state=="-1"){
+                            return '<span class="govmq-status">已过期</span>';
+                        }
+                    }
+                },
+                {field: 'email', title: '补单邮箱', minWidth: 110, templet: function(d){ return d.email ? govmqEscapeHtml(d.email) : '<span style="color:#94a3b8">—</span>'; }},
+                {title: '操作', width: 192, align:'center', toolbar: '#barDemo', fixed:'right'}
+            ]]
+            ,page:true
+            ,skin: 'line'
+        });
+
+        table.on('tool(test)', function(obj){
+            var data = obj.data
+                ,layEvent = obj.event;
+            if(layEvent === 'info'){
+                var out = "<p>创建时间："+govmqFormatTime(data.create_date)+"</p>";
+                out += "<p>支付时间："+govmqFormatTime(data.pay_date)+"</p>";
+                out += "<p>关闭时间："+govmqFormatTime(data.close_date)+"</p>";
+                out += "<p>自定义参数："+govmqEscapeHtml(data.param)+"</p>";
+                layer.alert(out, {title: '订单时间与参数详情'});
+            }else if(layEvent === 'bd'){
+                if (data.state == 1) return layer.msg('通知已完成，无需补单');
+                if (data.state == 2 && (data.notify_status === 'pending' || data.notify_status === 'sending')) {
+                    return layer.msg('通知任务正在处理，无需重复补单');
+                }
+                var prompt = data.state == 2 ? '确定重新提交商户通知吗？' : '请核实已收到款项。补单将确认收款并向商户发送通知，确定继续吗？';
+                layer.confirm(prompt, {skin: 'govmq-dialog-danger'}, function(index){
+                    layer.msg('操作中', {
+                        icon: 16
+                        ,shade: 0.01
+                    });
+
+                    $.post("admin/index/setBd","id="+data.id,function (data) {
+                        if (data.code==1){
+                            layer.msg(data.msg);
+                            myTable.reload({ where: orderListWhere() });
+                        }else{
+                            layer.msg(data.msg, {skin: 'govmq-message-danger'});
+                        }
+                    });
+                });
+            }else if(layEvent === 'del'){
+                layer.confirm('确定要删除订单吗？', {skin: 'govmq-dialog-danger'}, function(index){
+                    layer.msg('操作中', {
+                        icon: 16
+                        ,shade: 0.01
+                    });
+
+                    $.post("admin/index/delOrder","id="+data.id,function (data) {
+                        if (data.code==1){
+                            layer.msg(data.msg);
+                            myTable.reload({ where: orderListWhere() });
+                        }else{
+                            layer.msg(data.msg, {skin: 'govmq-message-danger'});
+                        }
+                    });
+                });
+            }
+        });
+
+        form.on('select(state)', function(){
+            myTable.reload({ where: orderListWhere(), page: { curr: 1 } });
+        });
+
+        $('#search').on('click',function(){
+            myTable.reload({ where: orderListWhere(), page: { curr: 1 } });
+        });
+
+        table.on('toolbar(test)', function(obj){
+            switch(obj.event){
+                case 'delGq':
+                    layer.confirm('确定要删除过期订单吗？每批最多 200 笔。', {skin: 'govmq-dialog-danger'}, function(){
+                        layer.msg('操作中', {
+                            icon: 16
+                            ,shade: 0.01
+                        });
+                        $.post("admin/index/delGqOrder",function (data) {
+                            if (data.code==1){
+                                layer.msg(data.msg);
+                                myTable.reload({ where: orderListWhere() });
+                            }else{
+                                layer.msg(data.msg, {skin: 'govmq-message-danger'});
+                            }
+                        });
+                    });
+                    break;
+                case 'delLast':
+                    layer.confirm('确定要删除七天前创建且已过期或已完成的订单吗？每批最多 200 笔。', {skin: 'govmq-dialog-danger'}, function(){
+                        layer.msg('操作中', {
+                            icon: 16
+                            ,shade: 0.01
+                        });
+                        $.post("admin/index/delLastOrder",function (data) {
+                            if (data.code==1){
+                                layer.msg(data.msg);
+                                myTable.reload({ where: orderListWhere() });
+                            }else{
+                                layer.msg(data.msg, {skin: 'govmq-message-danger'});
+                            }
+                        });
+                    });
+                    break;
+            }
+        });
+
+        form.render();
+    });
+</script>

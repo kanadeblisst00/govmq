@@ -1,0 +1,14 @@
+.git
+.gitea
+.github
+.idea
+.vscode
+.env
+*.log
+vendor
+runtime
+bin
+coverage.out
+public/cache
+public/uploads
+public/get_cookie

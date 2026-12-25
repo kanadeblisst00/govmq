@@ -1,0 +1,647 @@
+@charset "UTF-8";
+/* ==========================================================================
+   V免签 · Customer WeChat Checkout Stylesheet (Fintech Receipt Edition)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    background-color: var(--bg-canvas);
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink-strong);
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.07), transparent 48%);
+    font: 15px/1.6 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+.pay-shell {
+    width: min(100% - 32px, 468px);
+    margin: 0 auto;
+    padding: 20px 0 28px;
+}
+
+/* ==========================================================================
+   Header Chrome
+   ========================================================================== */
+.pay-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding: 0 2px;
+}
+
+.pay-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink-strong);
+}
+
+.pay-brand-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    color: #ffffff;
+    background: var(--slate-900);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.pay-brand > span:last-child {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.18;
+}
+
+.pay-brand strong {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.pay-brand small {
+    margin-top: 2px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+}
+
+.secure-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border: 1px solid var(--line-subtle);
+    border-radius: 999px;
+    color: var(--ink-body);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-xs);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.secure-badge i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand-vivid);
+    box-shadow: 0 0 0 3px rgba(7, 193, 96, 0.18);
+}
+
+/* ==========================================================================
+   Main Checkout Card
+   ========================================================================== */
+.mod-ct {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line-subtle);
+    border-top: 3px solid var(--brand-vivid);
+    border-radius: var(--radius-xl);
+    background: var(--bg-surface);
+    box-shadow: 0 20px 48px -12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+    text-align: center;
+}
+
+.checkout-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line-subtle);
+    background: var(--bg-subtle);
+    text-align: left;
+}
+
+.checkout-channel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.checkout-channel > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.checkout-channel strong {
+    color: var(--ink-strong);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.checkout-channel small {
+    margin-top: 2px;
+    color: var(--ink-muted);
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.wechat-mark {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 10px;
+    color: #ffffff;
+    background: linear-gradient(180deg, #07c160 0%, #059669 100%);
+    box-shadow: 0 4px 12px rgba(7, 193, 96, 0.26);
+}
+
+.wechat-mark svg {
+    width: 20px;
+    height: 20px;
+}
+
+.channel-tag {
+    flex: 0 0 auto;
+    padding: 3px 9px;
+    border: 1px solid var(--brand-border);
+    border-radius: 999px;
+    color: var(--brand);
+    background: var(--brand-soft);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* State Banners (Expired / Already Paid / Offline) */
+.state-banner {
+    margin: 28px 24px;
+    padding: 24px 20px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.state-banner strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.state-banner p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.state-banner--expired {
+    border: 1px solid var(--danger-line);
+    color: var(--danger-ink);
+    background: var(--danger-bg);
+}
+
+.state-banner--paid {
+    border: 1px solid var(--success-line);
+    color: var(--success-ink);
+    background: var(--success-bg);
+}
+
+/* ==========================================================================
+   Amount & QR Viewfinder Stage
+   ========================================================================== */
+#orderbody {
+    padding: 20px 26px 0;
+}
+
+.amount-block {
+    margin-bottom: 14px;
+}
+
+.amount-caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.origin-price {
+    padding: 1px 7px;
+    border-radius: 999px;
+    color: var(--ink-muted);
+    background: var(--bg-muted);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-decoration: line-through;
+}
+
+.mod-ct .amount {
+    margin: 2px 0 0;
+    color: var(--ink-strong);
+    font-family: var(--font-sans);
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.mod-ct .amount small {
+    margin-right: 4px;
+    color: var(--ink-body);
+    font-size: 22px;
+    font-weight: 700;
+    vertical-align: 8px;
+}
+
+.qrcode-img-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.qrcode-frame {
+    position: relative;
+    display: inline-block;
+    padding: 14px;
+    border: 1px solid var(--line-subtle);
+    border-radius: 16px;
+    background: var(--bg-surface);
+    box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.qr-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--brand-vivid);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.qr-corner--tl { top: 7px; left: 7px; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 6px; }
+.qr-corner--tr { top: 7px; right: 7px; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 6px; }
+.qr-corner--bl { bottom: 7px; left: 7px; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 6px; }
+.qr-corner--br { bottom: 7px; right: 7px; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 6px; }
+
+#show-qrcode {
+    width: 192px;
+    height: 192px;
+    border-radius: 6px;
+}
+
+.qrcode-center-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 4px #ffffff, 0 2px 6px rgba(15, 23, 42, 0.14);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   Exact Amount Warning & Countdown Timer
+   ========================================================================== */
+.amount-warning {
+    margin: 14px 0 12px;
+    padding: 9px 13px;
+    border: 1px solid var(--warning-line);
+    border-radius: var(--radius-md);
+    color: var(--warning-ink);
+    background: var(--warning-bg);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.amount-warning b {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--danger-ink);
+}
+
+.countdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.countdown-label {
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.countdown-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.countdown-pills i {
+    color: var(--ink-faint);
+    font-style: normal;
+    font-weight: 700;
+}
+
+.time-item strong {
+    display: inline-block;
+    min-width: 46px;
+    padding: 4px 8px;
+    border: 1px solid var(--line-subtle);
+    border-radius: 6px;
+    color: var(--ink-strong);
+    background: var(--bg-subtle);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 650;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Mobile Save Action & Supplement Link */
+.open_app {
+    display: none;
+    margin: 18px 0 10px;
+}
+
+a.btn-open-app {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 20px;
+    border-radius: var(--radius-md);
+    color: #ffffff;
+    background: linear-gradient(180deg, #07c160 0%, #059669 100%);
+    box-shadow: 0 4px 14px rgba(7, 193, 96, 0.25);
+    font-size: 14.5px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+a.btn-open-app:hover {
+    color: #ffffff;
+    filter: brightness(0.96);
+}
+
+.payment-help {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 16px 0 20px;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+}
+
+.payment-help a {
+    color: var(--ink-strong);
+    font-weight: 650;
+    border-bottom: 1px dashed var(--slate-400);
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.payment-help a:hover {
+    color: var(--brand);
+    border-bottom-color: var(--brand);
+}
+
+.mobileTip {
+    display: none;
+    width: 100%;
+    margin-bottom: 4px;
+    color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Bottom Scan Instruction & Collapsible Receipt Details
+   ========================================================================== */
+.mod-ct .tip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 -26px;
+    padding: 13px 24px;
+    border-top: 1px solid var(--line-subtle);
+    background: var(--bg-subtle);
+    text-align: left;
+}
+
+.scan-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid var(--line-subtle);
+    border-radius: 10px;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-xs);
+}
+
+.scan-icon i {
+    border: 2.5px solid var(--brand-vivid);
+}
+
+.scan-icon i:nth-child(1) { border-width: 2.5px 0 0 2.5px; border-radius: 2px 0 0 0; }
+.scan-icon i:nth-child(2) { border-width: 2.5px 2.5px 0 0; border-radius: 0 2px 0 0; }
+.scan-icon i:nth-child(3) { border-width: 0 0 2.5px 2.5px; border-radius: 0 0 0 2px; }
+.scan-icon i:nth-child(4) { border-width: 0 2.5px 2.5px 0; border-radius: 0 0 2px 0; }
+
+.tip-text p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.tip-text strong {
+    color: var(--ink-strong);
+    font-size: 13.5px;
+    font-weight: 650;
+}
+
+.tip-text b {
+    color: var(--ink-strong);
+    font-family: var(--font-mono);
+}
+
+.mod-ct .detail {
+    margin: 0 -26px;
+    border-top: 1px solid var(--line-subtle);
+    background: var(--bg-surface);
+}
+
+.mod-ct .detail .detail-ct {
+    display: none;
+    margin: 0;
+    padding: 14px 28px 8px;
+    border-bottom: 1px solid var(--line-subtle);
+    background: var(--bg-surface);
+    font-size: 12.5px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 7px 0;
+}
+
+.detail-row + .detail-row {
+    border-top: 1px dashed var(--bg-muted);
+}
+
+.mod-ct .detail .detail-ct dt {
+    flex: 0 0 auto;
+    color: var(--ink-muted);
+    font-weight: 500;
+}
+
+.mod-ct .detail .detail-ct dd {
+    margin: 0;
+    color: var(--ink-strong);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.mod-ct .detail .arrow {
+    display: flex;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mod-ct .detail .arrow:hover {
+    color: var(--ink-strong);
+    background: var(--bg-subtle);
+}
+
+.ico-arrow {
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+.detail-open .ico-arrow {
+    transform: rotate(225deg) translate(-1px, -1px);
+}
+
+.foot {
+    margin: 20px auto 0;
+    color: var(--ink-muted);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.foot p {
+    margin: 0;
+}
+
+.copyRight {
+    display: none;
+}
+
+/* ==========================================================================
+   Responsive Mobile Adaptations
+   ========================================================================== */
+@media (max-width: 540px) {
+    .pay-shell {
+        width: 100%;
+        padding: 0 0 24px;
+    }
+    .pay-header {
+        margin: 0;
+        padding: 14px 18px;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--line-subtle);
+    }
+    .mod-ct {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .checkout-heading {
+        padding: 16px 18px;
+    }
+    #orderbody {
+        padding: 22px 18px 0;
+    }
+    .mod-ct .tip,
+    .mod-ct .detail {
+        margin-left: -18px;
+        margin-right: -18px;
+    }
+    .mod-ct .detail .detail-ct {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+    .mod-ct .amount {
+        font-size: 42px;
+    }
+    .foot {
+        padding: 0 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .channel-tag {
+        display: none;
+    }
+    .qrcode-frame {
+        padding: 12px;
+    }
+    #show-qrcode {
+        width: 194px;
+        height: 194px;
+    }
+    .countdown {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

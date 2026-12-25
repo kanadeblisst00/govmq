@@ -1,0 +1,720 @@
+[
+    {
+        "name": "png_header_1",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1Pe",
+        "geometry": [
+            1,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_header_1",
+        "blob": "AAABAQ==",
+        "geometry": [
+            1,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_header_1",
+        "blob": "R0lGODlhAQABAAAAAA==",
+        "geometry": [
+            1,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_header_1400",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAABXgAAAABCAIAAADrfFHO",
+        "geometry": [
+            1400,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_header_1400",
+        "blob": "AACKeAE=",
+        "geometry": [
+            1400,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_header_1400",
+        "blob": "R0lGODlheAUBAAAAAA==",
+        "geometry": [
+            1400,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_header_1401",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAABXkAAAABCAIAAAAEvjrw",
+        "geometry": [
+            1401,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_header_1401",
+        "blob": "AACKeQE=",
+        "geometry": [
+            1401,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_header_1401",
+        "blob": "R0lGODlheQUBAAAAAA==",
+        "geometry": [
+            1401,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_header_2048",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAACAAAAAABCAIAAADFdtml",
+        "geometry": [
+            2048,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_header_2048",
+        "blob": "AACQAAE=",
+        "geometry": [
+            2048,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_header_2048",
+        "blob": "R0lGODlhAAgBAAAAAA==",
+        "geometry": [
+            2048,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_header_2049",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAACAEAAAABCAIAAAAqtLKb",
+        "geometry": [
+            2049,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_header_2049",
+        "blob": "AACQAQE=",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_header_2049",
+        "blob": "R0lGODlhAQgBAAAAAA==",
+        "geometry": [
+            2049,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_header_6000",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAF3AAAAABCAIAAAAOMWww",
+        "geometry": [
+            6000,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_header_6000",
+        "blob": "AACucAE=",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_header_6000",
+        "blob": "R0lGODlhcBcBAAAAAA==",
+        "geometry": [
+            6000,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_header_6001",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAF3EAAAABCAIAAADh8wcO",
+        "geometry": [
+            6001,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片尺寸过大，请缩小后重试",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_header_6001",
+        "blob": "AACucQE=",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_header_6001",
+        "blob": "R0lGODlhcRcBAAAAAA==",
+        "geometry": [
+            6001,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片尺寸过大，请缩小后重试",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_oversized_pixels",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAD6AAAA+gCAIAAABhHXRV",
+        "geometry": [
+            4000,
+            4000
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片尺寸过大，请缩小后重试",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_bad_crc",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAAAAAA",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_zero_width",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAAAAAAAAUCAIAAAAsrqvI",
+        "geometry": [
+            0,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片尺寸过大，请缩小后重试",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_invalid_depth",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAABQAAAAUAwIAAAB1O7tL",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_truncated_ihdr",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAABQAAAAU",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_signature_only",
+        "blob": "iVBORw0KGgo=",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_minimal_geometry",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCA==",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_invalid_chunk_length",
+        "blob": "iVBORw0KGgoAAABjSUhEUgAAABQAAAAUCAIAAAAC64pa",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "png_invalid_chunk_type",
+        "blob": "iVBORw0KGgoAAAANTk9QRQAAABQAAAAUCAIAAAAC64pa",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_bad_version",
+        "blob": "R0lGMDBhFAAUAAAAAA==",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_zero_width",
+        "blob": "R0lGODlhAAAUAAAAAA==",
+        "geometry": [
+            0,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片尺寸过大，请缩小后重试",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_signature_only",
+        "blob": "R0lGODlh",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "gif_minimal_geometry",
+        "blob": "R0lGODlhFAAUAAA=",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_header_20",
+        "blob": "Qk02AAAAAAAAADYAAAAoAAAAFAAAAAEAAAABABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "geometry": [
+            20,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_header_1400",
+        "blob": "Qk02AAAAAAAAADYAAAAoAAAAeAUAAAEAAAABABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "geometry": [
+            1400,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_header_1401",
+        "blob": "Qk02AAAAAAAAADYAAAAoAAAAeQUAAAEAAAABABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "geometry": [
+            1401,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_header_6000",
+        "blob": "Qk02AAAAAAAAADYAAAAoAAAAcBcAAAEAAAABABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "geometry": [
+            6000,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_header_6001",
+        "blob": "Qk02AAAAAAAAADYAAAAoAAAAcRcAAAEAAAABABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "geometry": [
+            6001,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片尺寸过大，请缩小后重试",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_zero_width",
+        "blob": "Qk02AAAAAAAAADYAAAAoAAAAAAAAAAEAAAABABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "geometry": [
+            0,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片尺寸过大，请缩小后重试",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_top_down",
+        "blob": "Qk02AAAAAAAAADYAAAAoAAAAFAAAAP////8BABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "geometry": [
+            20,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_minimal_geometry",
+        "blob": "Qk02AAAAAAAAADYAAAAoAAAAFAAAAAEAAAABABgA",
+        "geometry": [
+            20,
+            1
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_unknown_dib",
+        "blob": "Qk02AAAAAAAAADYAAABkAAAAFAAAAAEAAAABABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "bmp_signature_only",
+        "blob": "Qk0=",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_zero_width",
+        "blob": "AAAAAQ==",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_height_2048",
+        "blob": "AAABkAA=",
+        "geometry": [
+            1,
+            2048
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "图片无法解析，请确认上传的是有效二维码图片",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_height_2049",
+        "blob": "AAABkAE=",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_nonzero_header",
+        "blob": "AAEUFA==",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_extended_header",
+        "blob": "AIAAFBQ=",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_long_dimension",
+        "blob": "AACAgICAgBQU",
+        "geometry": [
+            20,
+            20
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "wbmp_unterminated_dimension",
+        "blob": "AACAgA==",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "not_image",
+        "blob": "c3ludGhldGljIG5vbi1pbWFnZQ==",
+        "geometry": null,
+        "decoded": {
+            "code": -1,
+            "msg": "仅支持图片文件",
+            "data": ""
+        }
+    },
+    {
+        "name": "valid_qr_png",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAIAAAAiOjnJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAE2klEQVR4nO3dy27jOhBF0eSi//+Xc6cNDdh61JbkYK1Zw9HDxgG7XCap75+fny+Y9t/TN8DvJFgkBIuEYJEQLBKCRUKwSAgWCcEiIVgkBIuEYJEQLBKCRUKwSAgWCcEiIVgkBIvEnysHf39/T93HwmZW/uai61fXpxo58J/H7j/t+q1NXfSQ00sijFgkBIuEYJEQLBKXiveNqbWvh+roQ7X83//sVuou7mF90Su3dM+Hv58Ri4RgkRAsEoJFYrJ439hfBg4Wrftr+cGvCPu7/1f6+4fc8+EvGLFICBYJwSIhWCTC4v0eV2bRLA68cg/7z7z4YeDQeV7IiEVCsEgIFgnBIvF5xfuhieGna/n1eQ69urjo1O29kBGLhGCRECwSYY11T0PvdIP00O3ds5hx8BN7vJtqxCIhWCQEi4RgkZgs3h/p701tGTJYR59eV3jllt7WXDVikRAsEoJFQrBIfD/eor3ongr3StG9/7SmJsM/CBYJwSIhWCQ+r/PeNa8XBx56dWFwa/H9t3TPJ7ZhxCIhWCQEi4RgkZh8lk60iG+qhv26MINlbX9J3lXrb+vLG7FICBYJwSIhWCQuTZu5Uj8u6ugrHfzTdfQV++fqXHny5eK0h27pnsk5RiwSgkVCsEgIFolwzvv+ynSwH3367US/Inwd6byvb2n/VQ4dO/h94m9GLBKCRUKwSAgWiclpMxv39KOjifaDk1JO/8YQTZCPqvUNIxYJwSIhWCQm1xUeKoYWf9wVVVNPHzlUG0Ut6Gh2gwYpryZYJASLhGCRuO95hVMNvfV5HtkU73QreH2eqP+sQcoHEywSgkVCsEhMrivcmNoq44qpi05Nj56qxw/98SNTvY1YJASLhGCRECwSlzrv0dZ7gxN2959nfQ9T73RwueLiKuuXdN75YIJFQrBICBaJcEe/0/XvlSb41OScK6ZK8sFG/P4DzXnn1QSLhGCRECwSb3wQZrdJ9ekDD93DPStUpybab+i882qCRUKwSAgWiXDB6hu2nJvaEvyKqS1u1qeN9iE/zYhFQrBICBYJwSJx34MwTz+TcnAWzdR5oosObta9/8CIEYuEYJEQLBJhg/Rt/+sfMrgA8HSDdGpq8uDW4vsZsUgIFgnBIiFYJH55gzQS9Us3HvlYzG7g1QSLhGCRECwSj20K8shVHqn0Fwb7+6c77/vPc4gRi4RgkRAsEoJF4r4HYU4t8Zt6CHtXOE/Nk5na3nx9D+vzmDbDuwgWCcEiIVgkLnXeH3HPfn/dQ28WV9mYeqf3LMzcMGKRECwSgkVCsEhc6rzfMwtlcAu//RPtrzhd+D+yo1/07c2IRUKwSAgWCcEiMTltZqoM7J7t/vcdXumtn16wuvnLaJL7WtRq3zBikRAsEoJFQrBI/LatItdl9SOz0aeuMvWd5tBVTJvhXQSLhGCRuG9dYeTxreuunOqeJm306JQ1IxYJwSIhWCQEi8THF+8b9+wqGB072KQ9vcGf2Q28mmCRECwSgkUiLN4f2W4kWsR3z7yDR549HjFikRAsEoJFQrBITBbvb9gj5PR23N0tLVx5vvxp0Y8TG0YsEoJFQrBICBaJz9uOm49gxCIhWCQEi4RgkRAsEoJFQrBICBYJwSIhWCQEi4RgkRAsEoJFQrBICBYJwSIhWCT+B90S48i40tHWAAAAAElFTkSuQmCC",
+        "geometry": [
+            200,
+            200
+        ],
+        "decoded": {
+            "code": 1,
+            "msg": "识别成功",
+            "data": "wxp://legacy-formats?a=1&b=two+words#frag"
+        }
+    },
+    {
+        "name": "png_missing_iend",
+        "blob": "iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAIAAAAiOjnJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAE2klEQVR4nO3dy27jOhBF0eSi//+Xc6cNDdh61JbkYK1Zw9HDxgG7XCap75+fny+Y9t/TN8DvJFgkBIuEYJEQLBKCRUKwSAgWCcEiIVgkBIuEYJEQLBKCRUKwSAgWCcEiIVgkBIvEnysHf39/T93HwmZW/uai61fXpxo58J/H7j/t+q1NXfSQ00sijFgkBIuEYJEQLBKXiveNqbWvh+roQ7X83//sVuou7mF90Su3dM+Hv58Ri4RgkRAsEoJFYrJ439hfBg4Wrftr+cGvCPu7/1f6+4fc8+EvGLFICBYJwSIhWCTC4v0eV2bRLA68cg/7z7z4YeDQeV7IiEVCsEgIFgnBIvF5xfuhieGna/n1eQ69urjo1O29kBGLhGCRECwSYY11T0PvdIP00O3ds5hx8BN7vJtqxCIhWCQEi4RgkZgs3h/p701tGTJYR59eV3jllt7WXDVikRAsEoJFQrBIfD/eor3ongr3StG9/7SmJsM/CBYJwSIhWCQ+r/PeNa8XBx56dWFwa/H9t3TPJ7ZhxCIhWCQEi4RgkZh8lk60iG+qhv26MINlbX9J3lXrb+vLG7FICBYJwSIhWCQuTZu5Uj8u6ugrHfzTdfQV++fqXHny5eK0h27pnsk5RiwSgkVCsEgIFolwzvv+ynSwH3367US/Inwd6byvb2n/VQ4dO/h94m9GLBKCRUKwSAgWiclpMxv39KOjifaDk1JO/8YQTZCPqvUNIxYJwSIhWCQm1xUeKoYWf9wVVVNPHzlUG0Ut6Gh2gwYpryZYJASLhGCRuO95hVMNvfV5HtkU73QreH2eqP+sQcoHEywSgkVCsEhMrivcmNoq44qpi05Nj56qxw/98SNTvY1YJASLhGCRECwSlzrv0dZ7gxN2959nfQ9T73RwueLiKuuXdN75YIJFQrBICBaJcEe/0/XvlSb41OScK6ZK8sFG/P4DzXnn1QSLhGCRECwSb3wQZrdJ9ekDD93DPStUpybab+i882qCRUKwSAgWiXDB6hu2nJvaEvyKqS1u1qeN9iE/zYhFQrBICBYJwSJx34MwTz+TcnAWzdR5oosObta9/8CIEYuEYJEQLBJhg/Rt/+sfMrgA8HSDdGpq8uDW4vsZsUgIFgnBIiFYJH55gzQS9Us3HvlYzG7g1QSLhGCRECwSj20K8shVHqn0Fwb7+6c77/vPc4gRi4RgkRAsEoJF4r4HYU4t8Zt6CHtXOE/Nk5na3nx9D+vzmDbDuwgWCcEiIVgkLnXeH3HPfn/dQ28WV9mYeqf3LMzcMGKRECwSgkVCsEhc6rzfMwtlcAu//RPtrzhd+D+yo1/07c2IRUKwSAgWCcEiMTltZqoM7J7t/vcdXumtn16wuvnLaJL7WtRq3zBikRAsEoJFQrBI/LatItdl9SOz0aeuMvWd5tBVTJvhXQSLhGCRuG9dYeTxreuunOqeJm306JQ1IxYJwSIhWCQEi8THF+8b9+wqGB072KQ9vcGf2Q28mmCRECwSgkUiLN4f2W4kWsR3z7yDR549HjFikRAsEoJFQrBITBbvb9gj5PR23N0tLVx5vvxp0Y8TG0YsEoJFQrBICBaJz9uOm49gxCIhWCQEi4RgkRAsEoJFQrBICBYJwSIhWCQEi4RgkRAsEoJFQrBICBYJwSIhWCT+B90S48i40tHW",
+        "geometry": [
+            200,
+            200
+        ],
+        "decoded": {
+            "code": -1,
+            "msg": "未识别到二维码",
+            "data": ""
+        }
+    },
+    {
+        "name": "valid_qr_wbmp",
+        "blob": "AACBSIFI//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAD4PgB/wA/8AAB8H/gAAAAB//////wAAAAA+D4Af8AP/AAAfB/4AAAAAf/////8AAAAAPg+AH/AD/wAAHwf+AAAAAH//////AAAAAD4PgB/wA/8AAB8H/gAAAAB//////wAAAAA+D4Af8AP/AAAfB/4AAAAAf/////8H///4P/B8AfAD/wfD///+D///8H//////B///+D/wfAHwA/8Hw////g////B//////wf///g/8HwB8AP/B8P///4P///wf/////8H///4P/B8AfAD/wfD///+D///8H//////B///+D/wfAHwA/8Hw////g////B//////wfAAPg//4PgAHwf+AAA//4PgAHwf/////8HwAD4P/+D4AB8H/gAAP/+D4AB8H//////B8AA+D//g+AAfB/4AAD//g+AAfB//////wfAAPg//4PgAHwf+AAA//4PgAHwf/////8HwAD4P/+D4AB8H/gAAP/+D4AB8H//////B8AA+D/wfAAP/B8AP+AAPg+AAfB//////wfAAPg/8HwAD/wfAD/gAD4PgAHwf/////8HwAD4P/B8AA/8HwA/4AA+D4AB8H//////B8AA+D/wfAAP/B8AP+AAPg+AAfB//////wfAAPg/8HwAD/wfAD/gAD4PgAHwf/////8HwAD4Pg//4A/////AHwA+D4AB8H//////B8AA+D4P/+AP////wB8APg+AAfB//////wfAAPg+D//gD////8AfAD4PgAHwf/////8HwAD4Pg//4A/////AHwA+D4AB8H//////B///+D4AfAH//B8AP+D//g////B//////wf///g+AHwB//wfAD/g//4P///wf/////8H///4PgB8Af/8HwA/4P/+D///8H//////B///+D4AfAH//B8AP+D//g////B//////wf///g+AHwB//wfAD/g//4P///wf/////8AAAAAPg+D4fB8HwfD4Pg+AAAAAH//////AAAAAD4Pg+HwfB8Hw+D4PgAAAAB//////wAAAAA+D4Ph8HwfB8Pg+D4AAAAAf/////8AAAAAPg+D4fB8HwfD4Pg+AAAAAH//////AAAAAD4Pg+HwfB8Hw+D4PgAAAAB/////////////8H/gAAP/+AAfAD////////////////////B/4AAD//gAHwA////////////////////wf+AAA//4AB8AP///////////////////8H/gAAP/+AAfAD////////////////////B/4AAD//gAHwA/////////////+AAAAAHwfB//g+AAA+D4P/AH//B///////gAAAAB8Hwf/4PgAAPg+D/wB//wf//////4AAAAAfB8H/+D4AAD4Pg/8Af/8H//////+AAAAAHwfB//g+AAA+D4P/AH//B///////gAAAAB8Hwf/4PgAAPg+D/wB//wf/////8HwAAHwfAAAf+D4Pg8HwA+D///8H//////B8AAB8HwAAH/g+D4PB8APg////B//////wfAAAfB8AAB/4Pg+DwfAD4P///wf/////8HwAAHwfAAAf+D4Pg8HwA+D///8H//////B8AAB8HwAAH/g+D4PB8APg////B//////wf/8PgAAHweAAAA/8Pg//4Af8AP//////8H//D4AAB8HgAAAP/D4P/+AH/AD///////B//w+AAAfB4AAAD/w+D//gB/wA///////wf/8PgAAHweAAAA/8Pg//4Af8AP//////8H//D4AAB8HgAAAP/D4P/+AH/AD////////8H/B8AAf//wfAAAPB/4AA+AAfB////////B/wfAAH//8HwAADwf+AAPgAHwf///////wf8HwAB///B8AAA8H/gAD4AB8H///////8H/B8AAf//wfAAAPB/4AA+AAfB////////B/wfAAH//8HwAADwf+AAPgAHwf/////8AP/D4P/B///AD///D4AfB8AA+D///////AD/w+D/wf//wA///w+AHwfAAPg///////wA/8Pg/8H//8AP//8PgB8HwAD4P//////8AP/D4P/B///AD///D4AfB8AA+D///////B/4P//4Af+APg+AH/+AHwAB/wAB//////wf+D//+AH/gD4PgB//gB8AAf8AAf/////8H/g///gB/4A+D4Af/4AfAAH/AAH//////B/4P//4Af+APg+AH/+AHwAB/wAB//////wf+D//+AH/gD4PgB//gB8AAf8AAf/////8H//AAP/AAH/+D4P/D4PgB/4f+D///////B//wAD/wAB//g+D/w+D4Af+H/g///////wf/8AA/8AAf/4Pg/8Pg+AH/h/4P//////8H//AAP/AAH/+D4P/D4PgB/4f+D///////B//wAD/wAB//g+D/w+D4Af+H/g///////wA+Dwf///weD/wAB/wA/8H/h8AAf/////8APg8H///8Hg/8AAf8AP/B/4fAAH//////AD4PB////B4P/AAH/AD/wf+HwAB//////wA+Dwf///weD/wAB/wA/8H/h8AAf/////8APg8H///8Hg/8AAf8AP/B/4fAAH//////+D4AAAHwfB//g+AHw+D/wfAAPg////////g+AAAB8Hwf/4PgB8Pg/8HwAD4P///////4PgAAAfB8H/+D4AfD4P/B8AA+D///////+D4AAAHwfB//g+AHw+D/wfAAPg////////g+AAAB8Hwf/4PgB8Pg/8HwAD4P//////8HwfAH/gB8AA////gAAAf+D//B8H//////B8HwB/4AfAAP///4AAAH/g//wfB//////wfB8Af+AHwAD///+AAAB/4P/8Hwf/////8HwfAH/gB8AA////gAAAf+D//B8H//////B8HwB/4AfAAP///4AAAH/g//wfB//////wAB8AA+AAAAAAP//////8H/h8H///////8AAfAAPgAAAAAD///////B/4fB////////AAHwAD4AAAAAA///////wf+Hwf///////wAB8AA+AAAAAAP//////8H/h8H///////8AAfAAPgAAAAAD///////B/4fB////////AD4AB8H//B/wf///wB8AAA+HwA///////wA+AAfB//wf8H///8AfAAAPh8AP//////8APgAHwf/8H/B////AHwAAD4fAD///////AD4AB8H//B/wf///wB8AAA+HwA///////wA+AAfB//wf8H///8AfAAAPh8AP//////8H/g8AP/AD//AD4Af/4PgB8AA/////////B/4PAD/wA//wA+AH/+D4AfAAP////////wf+DwA/8AP/8APgB//g+AHwAD////////8H/g8AP/AD//AD4Af/4PgB8AA/////////B8AP///wA//wfAAHwB8H/g/4PgB//////wfAD///8AP/8HwAB8AfB/4P+D4Af/////8HwA////AD//B8AAfAHwf+D/g+AH//////B8AP///wA//wfAAHwB8H/g/4PgB//////wfAD///8AP/8HwAB8AfB/4P+D4Af/////8H/g8AP/AAAAAAHwA///gB/4AAD///////B/4PAD/wAAAAAB8AP//4Af+AAA///////wf+DwA/8AAAAAAfAD//+AH/gAAP//////8H/g8AP/AAAAAAHwA///gB/4AAD///////B/4PAD/wAAAAAB8AP//4Af+AAA///////wfB///B8H/gAAAAAAAfAAAP+AAP//////8Hwf//wfB/4AAAAAAAHwAAD/gAD///////B8H//8Hwf+AAAAAAAB8AAA/4AA///////wfB///B8H/gAAAAAAAfAAAP+AAP//////8Hwf//wfB/4AAAAAAAHwAAD/gAD///////B8AP+D4AA+HwAAD4A+D4AAAAP/B//////wfAD/g+AAPh8AAA+APg+AAAAD/wf/////8HwA/4PgAD4fAAAPgD4PgAAAA/8H//////B8AP+D4AA+HwAAD4A+D4AAAAP/B//////wfAD/g+AAPh8AAA+APg+AAAAD/wf////////////g//4AB8AAAAH/g//4f+AH////////////4P/+AAfAAAAB/4P/+H/gB////////////+D//gAHwAAAAf+D//h/4Af////////////g//4AB8AAAAH/g//4f+AH////////////4P/+AAfAAAAB/4P/+H/gB//////wAAAAA+D4P+AHwAB8AfAD4Ph/////////8AAAAAPg+D/gB8AAfAHwA+D4f/////////AAAAAD4Pg/4AfAAHwB8APg+H/////////wAAAAA+D4P+AHwAB8AfAD4Ph/////////8AAAAAPg+D/gB8AAfAHwA+D4f/////////B///+D4PgB/wfB8H/AAAP/+HwA///////wf///g+D4Af8HwfB/wAAD//h8AP//////8H///4Pg+AH/B8Hwf8AAA//4fAD///////B///+D4PgB/wfB8H/AAAP/+HwA///////wf///g+D4Af8HwfB/wAAD//h8AP//////8HwAD4Pg/8AA+D4Af/4PgAAAf+AH//////B8AA+D4P/AAPg+AH/+D4AAAH/gB//////wfAAPg+D/wAD4PgB//g+AAAB/4Af/////8HwAD4Pg/8AA+D4Af/4PgAAAf+AH//////B8AA+D4AAAH/g+D///8AAfAAAfB//////wfAAPg+AAAB/4Pg////AAHwAAHwf/////8HwAD4PgAAAf+D4P///wAB8AAB8H//////B8AA+D4AAAH/g+D///8AAfAAAfB//////wfAAPg+AAAB/4Pg////AAHwAAHwf/////8HwAD4PgB8H/+AAP/AAPg+AH/B////////B8AA+D4AfB//gAD/wAD4PgB/wf///////wfAAPg+AHwf/4AA/8AA+D4Af8H///////8HwAD4PgB8H/+AAP/AAPg+AH/B////////B8AA+D4AfB//gAD/wAD4PgB/wf///////wf///g+AAAeAAPgAAAAB8APgAH///////8H///4PgAAHgAD4AAAAAfAD4AB////////B///+D4AAB4AA+AAAAAHwA+AAf///////wf///g+AAAeAAPgAAAAB8APgAH///////8H///4PgAAHgAD4AAAAAfAD4AB////////AAAAAD//g////+D//+AAAA+APg///////wAAAAA//4P////g///gAAAPgD4P//////8AAAAAP/+D////4P//4AAAD4A+D///////AAAAAD//g////+D//+AAAA+APg///////wAAAAA//4P////g///gAAAPgD4P////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+        "geometry": [
+            200,
+            200
+        ],
+        "decoded": {
+            "code": 1,
+            "msg": "识别成功",
+            "data": "wxp://legacy-formats?a=1&b=two+words#frag"
+        }
+    },
+    {
+        "name": "qr_wbmp_nonzero_header",
+        "blob": "AAGBSIFI//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAD4PgB/wA/8AAB8H/gAAAAB//////wAAAAA+D4Af8AP/AAAfB/4AAAAAf/////8AAAAAPg+AH/AD/wAAHwf+AAAAAH//////AAAAAD4PgB/wA/8AAB8H/gAAAAB//////wAAAAA+D4Af8AP/AAAfB/4AAAAAf/////8H///4P/B8AfAD/wfD///+D///8H//////B///+D/wfAHwA/8Hw////g////B//////wf///g/8HwB8AP/B8P///4P///wf/////8H///4P/B8AfAD/wfD///+D///8H//////B///+D/wfAHwA/8Hw////g////B//////wfAAPg//4PgAHwf+AAA//4PgAHwf/////8HwAD4P/+D4AB8H/gAAP/+D4AB8H//////B8AA+D//g+AAfB/4AAD//g+AAfB//////wfAAPg//4PgAHwf+AAA//4PgAHwf/////8HwAD4P/+D4AB8H/gAAP/+D4AB8H//////B8AA+D/wfAAP/B8AP+AAPg+AAfB//////wfAAPg/8HwAD/wfAD/gAD4PgAHwf/////8HwAD4P/B8AA/8HwA/4AA+D4AB8H//////B8AA+D/wfAAP/B8AP+AAPg+AAfB//////wfAAPg/8HwAD/wfAD/gAD4PgAHwf/////8HwAD4Pg//4A/////AHwA+D4AB8H//////B8AA+D4P/+AP////wB8APg+AAfB//////wfAAPg+D//gD////8AfAD4PgAHwf/////8HwAD4Pg//4A/////AHwA+D4AB8H//////B///+D4AfAH//B8AP+D//g////B//////wf///g+AHwB//wfAD/g//4P///wf/////8H///4PgB8Af/8HwA/4P/+D///8H//////B///+D4AfAH//B8AP+D//g////B//////wf///g+AHwB//wfAD/g//4P///wf/////8AAAAAPg+D4fB8HwfD4Pg+AAAAAH//////AAAAAD4Pg+HwfB8Hw+D4PgAAAAB//////wAAAAA+D4Ph8HwfB8Pg+D4AAAAAf/////8AAAAAPg+D4fB8HwfD4Pg+AAAAAH//////AAAAAD4Pg+HwfB8Hw+D4PgAAAAB/////////////8H/gAAP/+AAfAD////////////////////B/4AAD//gAHwA////////////////////wf+AAA//4AB8AP///////////////////8H/gAAP/+AAfAD////////////////////B/4AAD//gAHwA/////////////+AAAAAHwfB//g+AAA+D4P/AH//B///////gAAAAB8Hwf/4PgAAPg+D/wB//wf//////4AAAAAfB8H/+D4AAD4Pg/8Af/8H//////+AAAAAHwfB//g+AAA+D4P/AH//B///////gAAAAB8Hwf/4PgAAPg+D/wB//wf/////8HwAAHwfAAAf+D4Pg8HwA+D///8H//////B8AAB8HwAAH/g+D4PB8APg////B//////wfAAAfB8AAB/4Pg+DwfAD4P///wf/////8HwAAHwfAAAf+D4Pg8HwA+D///8H//////B8AAB8HwAAH/g+D4PB8APg////B//////wf/8PgAAHweAAAA/8Pg//4Af8AP//////8H//D4AAB8HgAAAP/D4P/+AH/AD///////B//w+AAAfB4AAAD/w+D//gB/wA///////wf/8PgAAHweAAAA/8Pg//4Af8AP//////8H//D4AAB8HgAAAP/D4P/+AH/AD////////8H/B8AAf//wfAAAPB/4AA+AAfB////////B/wfAAH//8HwAADwf+AAPgAHwf///////wf8HwAB///B8AAA8H/gAD4AB8H///////8H/B8AAf//wfAAAPB/4AA+AAfB////////B/wfAAH//8HwAADwf+AAPgAHwf/////8AP/D4P/B///AD///D4AfB8AA+D///////AD/w+D/wf//wA///w+AHwfAAPg///////wA/8Pg/8H//8AP//8PgB8HwAD4P//////8AP/D4P/B///AD///D4AfB8AA+D///////B/4P//4Af+APg+AH/+AHwAB/wAB//////wf+D//+AH/gD4PgB//gB8AAf8AAf/////8H/g///gB/4A+D4Af/4AfAAH/AAH//////B/4P//4Af+APg+AH/+AHwAB/wAB//////wf+D//+AH/gD4PgB//gB8AAf8AAf/////8H//AAP/AAH/+D4P/D4PgB/4f+D///////B//wAD/wAB//g+D/w+D4Af+H/g///////wf/8AA/8AAf/4Pg/8Pg+AH/h/4P//////8H//AAP/AAH/+D4P/D4PgB/4f+D///////B//wAD/wAB//g+D/w+D4Af+H/g///////wA+Dwf///weD/wAB/wA/8H/h8AAf/////8APg8H///8Hg/8AAf8AP/B/4fAAH//////AD4PB////B4P/AAH/AD/wf+HwAB//////wA+Dwf///weD/wAB/wA/8H/h8AAf/////8APg8H///8Hg/8AAf8AP/B/4fAAH//////+D4AAAHwfB//g+AHw+D/wfAAPg////////g+AAAB8Hwf/4PgB8Pg/8HwAD4P///////4PgAAAfB8H/+D4AfD4P/B8AA+D///////+D4AAAHwfB//g+AHw+D/wfAAPg////////g+AAAB8Hwf/4PgB8Pg/8HwAD4P//////8HwfAH/gB8AA////gAAAf+D//B8H//////B8HwB/4AfAAP///4AAAH/g//wfB//////wfB8Af+AHwAD///+AAAB/4P/8Hwf/////8HwfAH/gB8AA////gAAAf+D//B8H//////B8HwB/4AfAAP///4AAAH/g//wfB//////wAB8AA+AAAAAAP//////8H/h8H///////8AAfAAPgAAAAAD///////B/4fB////////AAHwAD4AAAAAA///////wf+Hwf///////wAB8AA+AAAAAAP//////8H/h8H///////8AAfAAPgAAAAAD///////B/4fB////////AD4AB8H//B/wf///wB8AAA+HwA///////wA+AAfB//wf8H///8AfAAAPh8AP//////8APgAHwf/8H/B////AHwAAD4fAD///////AD4AB8H//B/wf///wB8AAA+HwA///////wA+AAfB//wf8H///8AfAAAPh8AP//////8H/g8AP/AD//AD4Af/4PgB8AA/////////B/4PAD/wA//wA+AH/+D4AfAAP////////wf+DwA/8AP/8APgB//g+AHwAD////////8H/g8AP/AD//AD4Af/4PgB8AA/////////B8AP///wA//wfAAHwB8H/g/4PgB//////wfAD///8AP/8HwAB8AfB/4P+D4Af/////8HwA////AD//B8AAfAHwf+D/g+AH//////B8AP///wA//wfAAHwB8H/g/4PgB//////wfAD///8AP/8HwAB8AfB/4P+D4Af/////8H/g8AP/AAAAAAHwA///gB/4AAD///////B/4PAD/wAAAAAB8AP//4Af+AAA///////wf+DwA/8AAAAAAfAD//+AH/gAAP//////8H/g8AP/AAAAAAHwA///gB/4AAD///////B/4PAD/wAAAAAB8AP//4Af+AAA///////wfB///B8H/gAAAAAAAfAAAP+AAP//////8Hwf//wfB/4AAAAAAAHwAAD/gAD///////B8H//8Hwf+AAAAAAAB8AAA/4AA///////wfB///B8H/gAAAAAAAfAAAP+AAP//////8Hwf//wfB/4AAAAAAAHwAAD/gAD///////B8AP+D4AA+HwAAD4A+D4AAAAP/B//////wfAD/g+AAPh8AAA+APg+AAAAD/wf/////8HwA/4PgAD4fAAAPgD4PgAAAA/8H//////B8AP+D4AA+HwAAD4A+D4AAAAP/B//////wfAD/g+AAPh8AAA+APg+AAAAD/wf////////////g//4AB8AAAAH/g//4f+AH////////////4P/+AAfAAAAB/4P/+H/gB////////////+D//gAHwAAAAf+D//h/4Af////////////g//4AB8AAAAH/g//4f+AH////////////4P/+AAfAAAAB/4P/+H/gB//////wAAAAA+D4P+AHwAB8AfAD4Ph/////////8AAAAAPg+D/gB8AAfAHwA+D4f/////////AAAAAD4Pg/4AfAAHwB8APg+H/////////wAAAAA+D4P+AHwAB8AfAD4Ph/////////8AAAAAPg+D/gB8AAfAHwA+D4f/////////B///+D4PgB/wfB8H/AAAP/+HwA///////wf///g+D4Af8HwfB/wAAD//h8AP//////8H///4Pg+AH/B8Hwf8AAA//4fAD///////B///+D4PgB/wfB8H/AAAP/+HwA///////wf///g+D4Af8HwfB/wAAD//h8AP//////8HwAD4Pg/8AA+D4Af/4PgAAAf+AH//////B8AA+D4P/AAPg+AH/+D4AAAH/gB//////wfAAPg+D/wAD4PgB//g+AAAB/4Af/////8HwAD4Pg/8AA+D4Af/4PgAAAf+AH//////B8AA+D4AAAH/g+D///8AAfAAAfB//////wfAAPg+AAAB/4Pg////AAHwAAHwf/////8HwAD4PgAAAf+D4P///wAB8AAB8H//////B8AA+D4AAAH/g+D///8AAfAAAfB//////wfAAPg+AAAB/4Pg////AAHwAAHwf/////8HwAD4PgB8H/+AAP/AAPg+AH/B////////B8AA+D4AfB//gAD/wAD4PgB/wf///////wfAAPg+AHwf/4AA/8AA+D4Af8H///////8HwAD4PgB8H/+AAP/AAPg+AH/B////////B8AA+D4AfB//gAD/wAD4PgB/wf///////wf///g+AAAeAAPgAAAAB8APgAH///////8H///4PgAAHgAD4AAAAAfAD4AB////////B///+D4AAB4AA+AAAAAHwA+AAf///////wf///g+AAAeAAPgAAAAB8APgAH///////8H///4PgAAHgAD4AAAAAfAD4AB////////AAAAAD//g////+D//+AAAA+APg///////wAAAAA//4P////g///gAAAPgD4P//////8AAAAAP/+D////4P//4AAAD4A+D///////AAAAAD//g////+D//+AAAA+APg///////wAAAAA//4P////g///gAAAPgD4P////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+        "geometry": [
+            200,
+            200
+        ],
+        "decoded": {
+            "code": 1,
+            "msg": "识别成功",
+            "data": "wxp://legacy-formats?a=1&b=two+words#frag"
+        }
+    },
+    {
+        "name": "qr_wbmp_extended_header",
+        "blob": "AIAAgUiBSP/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAAA+D4Af8AP/AAAfB/4AAAAAf/////8AAAAAPg+AH/AD/wAAHwf+AAAAAH//////AAAAAD4PgB/wA/8AAB8H/gAAAAB//////wAAAAA+D4Af8AP/AAAfB/4AAAAAf/////8AAAAAPg+AH/AD/wAAHwf+AAAAAH//////B///+D/wfAHwA/8Hw////g////B//////wf///g/8HwB8AP/B8P///4P///wf/////8H///4P/B8AfAD/wfD///+D///8H//////B///+D/wfAHwA/8Hw////g////B//////wf///g/8HwB8AP/B8P///4P///wf/////8HwAD4P/+D4AB8H/gAAP/+D4AB8H//////B8AA+D//g+AAfB/4AAD//g+AAfB//////wfAAPg//4PgAHwf+AAA//4PgAHwf/////8HwAD4P/+D4AB8H/gAAP/+D4AB8H//////B8AA+D//g+AAfB/4AAD//g+AAfB//////wfAAPg/8HwAD/wfAD/gAD4PgAHwf/////8HwAD4P/B8AA/8HwA/4AA+D4AB8H//////B8AA+D/wfAAP/B8AP+AAPg+AAfB//////wfAAPg/8HwAD/wfAD/gAD4PgAHwf/////8HwAD4P/B8AA/8HwA/4AA+D4AB8H//////B8AA+D4P/+AP////wB8APg+AAfB//////wfAAPg+D//gD////8AfAD4PgAHwf/////8HwAD4Pg//4A/////AHwA+D4AB8H//////B8AA+D4P/+AP////wB8APg+AAfB//////wf///g+AHwB//wfAD/g//4P///wf/////8H///4PgB8Af/8HwA/4P/+D///8H//////B///+D4AfAH//B8AP+D//g////B//////wf///g+AHwB//wfAD/g//4P///wf/////8H///4PgB8Af/8HwA/4P/+D///8H//////AAAAAD4Pg+HwfB8Hw+D4PgAAAAB//////wAAAAA+D4Ph8HwfB8Pg+D4AAAAAf/////8AAAAAPg+D4fB8HwfD4Pg+AAAAAH//////AAAAAD4Pg+HwfB8Hw+D4PgAAAAB//////wAAAAA+D4Ph8HwfB8Pg+D4AAAAAf/////////////B/4AAD//gAHwA////////////////////wf+AAA//4AB8AP///////////////////8H/gAAP/+AAfAD////////////////////B/4AAD//gAHwA////////////////////wf+AAA//4AB8AP/////////////gAAAAB8Hwf/4PgAAPg+D/wB//wf//////4AAAAAfB8H/+D4AAD4Pg/8Af/8H//////+AAAAAHwfB//g+AAA+D4P/AH//B///////gAAAAB8Hwf/4PgAAPg+D/wB//wf//////4AAAAAfB8H/+D4AAD4Pg/8Af/8H//////B8AAB8HwAAH/g+D4PB8APg////B//////wfAAAfB8AAB/4Pg+DwfAD4P///wf/////8HwAAHwfAAAf+D4Pg8HwA+D///8H//////B8AAB8HwAAH/g+D4PB8APg////B//////wfAAAfB8AAB/4Pg+DwfAD4P///wf/////8H//D4AAB8HgAAAP/D4P/+AH/AD///////B//w+AAAfB4AAAD/w+D//gB/wA///////wf/8PgAAHweAAAA/8Pg//4Af8AP//////8H//D4AAB8HgAAAP/D4P/+AH/AD///////B//w+AAAfB4AAAD/w+D//gB/wA/////////B/wfAAH//8HwAADwf+AAPgAHwf///////wf8HwAB///B8AAA8H/gAD4AB8H///////8H/B8AAf//wfAAAPB/4AA+AAfB////////B/wfAAH//8HwAADwf+AAPgAHwf///////wf8HwAB///B8AAA8H/gAD4AB8H//////AD/w+D/wf//wA///w+AHwfAAPg///////wA/8Pg/8H//8AP//8PgB8HwAD4P//////8AP/D4P/B///AD///D4AfB8AA+D///////AD/w+D/wf//wA///w+AHwfAAPg///////wf+D//+AH/gD4PgB//gB8AAf8AAf/////8H/g///gB/4A+D4Af/4AfAAH/AAH//////B/4P//4Af+APg+AH/+AHwAB/wAB//////wf+D//+AH/gD4PgB//gB8AAf8AAf/////8H/g///gB/4A+D4Af/4AfAAH/AAH//////B//wAD/wAB//g+D/w+D4Af+H/g///////wf/8AA/8AAf/4Pg/8Pg+AH/h/4P//////8H//AAP/AAH/+D4P/D4PgB/4f+D///////B//wAD/wAB//g+D/w+D4Af+H/g///////wf/8AA/8AAf/4Pg/8Pg+AH/h/4P//////8APg8H///8Hg/8AAf8AP/B/4fAAH//////AD4PB////B4P/AAH/AD/wf+HwAB//////wA+Dwf///weD/wAB/wA/8H/h8AAf/////8APg8H///8Hg/8AAf8AP/B/4fAAH//////AD4PB////B4P/AAH/AD/wf+HwAB///////g+AAAB8Hwf/4PgB8Pg/8HwAD4P///////4PgAAAfB8H/+D4AfD4P/B8AA+D///////+D4AAAHwfB//g+AHw+D/wfAAPg////////g+AAAB8Hwf/4PgB8Pg/8HwAD4P///////4PgAAAfB8H/+D4AfD4P/B8AA+D///////B8HwB/4AfAAP///4AAAH/g//wfB//////wfB8Af+AHwAD///+AAAB/4P/8Hwf/////8HwfAH/gB8AA////gAAAf+D//B8H//////B8HwB/4AfAAP///4AAAH/g//wfB//////wfB8Af+AHwAD///+AAAB/4P/8Hwf/////8AAfAAPgAAAAAD///////B/4fB////////AAHwAD4AAAAAA///////wf+Hwf///////wAB8AA+AAAAAAP//////8H/h8H///////8AAfAAPgAAAAAD///////B/4fB////////AAHwAD4AAAAAA///////wf+Hwf///////wA+AAfB//wf8H///8AfAAAPh8AP//////8APgAHwf/8H/B////AHwAAD4fAD///////AD4AB8H//B/wf///wB8AAA+HwA///////wA+AAfB//wf8H///8AfAAAPh8AP//////8APgAHwf/8H/B////AHwAAD4fAD///////B/4PAD/wA//wA+AH/+D4AfAAP////////wf+DwA/8AP/8APgB//g+AHwAD////////8H/g8AP/AD//AD4Af/4PgB8AA/////////B/4PAD/wA//wA+AH/+D4AfAAP////////wfAD///8AP/8HwAB8AfB/4P+D4Af/////8HwA////AD//B8AAfAHwf+D/g+AH//////B8AP///wA//wfAAHwB8H/g/4PgB//////wfAD///8AP/8HwAB8AfB/4P+D4Af/////8HwA////AD//B8AAfAHwf+D/g+AH//////B/4PAD/wAAAAAB8AP//4Af+AAA///////wf+DwA/8AAAAAAfAD//+AH/gAAP//////8H/g8AP/AAAAAAHwA///gB/4AAD///////B/4PAD/wAAAAAB8AP//4Af+AAA///////wf+DwA/8AAAAAAfAD//+AH/gAAP//////8Hwf//wfB/4AAAAAAAHwAAD/gAD///////B8H//8Hwf+AAAAAAAB8AAA/4AA///////wfB///B8H/gAAAAAAAfAAAP+AAP//////8Hwf//wfB/4AAAAAAAHwAAD/gAD///////B8H//8Hwf+AAAAAAAB8AAA/4AA///////wfAD/g+AAPh8AAA+APg+AAAAD/wf/////8HwA/4PgAD4fAAAPgD4PgAAAA/8H//////B8AP+D4AA+HwAAD4A+D4AAAAP/B//////wfAD/g+AAPh8AAA+APg+AAAAD/wf/////8HwA/4PgAD4fAAAPgD4PgAAAA/8H////////////4P/+AAfAAAAB/4P/+H/gB////////////+D//gAHwAAAAf+D//h/4Af////////////g//4AB8AAAAH/g//4f+AH////////////4P/+AAfAAAAB/4P/+H/gB////////////+D//gAHwAAAAf+D//h/4Af/////8AAAAAPg+D/gB8AAfAHwA+D4f/////////AAAAAD4Pg/4AfAAHwB8APg+H/////////wAAAAA+D4P+AHwAB8AfAD4Ph/////////8AAAAAPg+D/gB8AAfAHwA+D4f/////////AAAAAD4Pg/4AfAAHwB8APg+H/////////wf///g+D4Af8HwfB/wAAD//h8AP//////8H///4Pg+AH/B8Hwf8AAA//4fAD///////B///+D4PgB/wfB8H/AAAP/+HwA///////wf///g+D4Af8HwfB/wAAD//h8AP//////8H///4Pg+AH/B8Hwf8AAA//4fAD///////B8AA+D4P/AAPg+AH/+D4AAAH/gB//////wfAAPg+D/wAD4PgB//g+AAAB/4Af/////8HwAD4Pg/8AA+D4Af/4PgAAAf+AH//////B8AA+D4P/AAPg+AH/+D4AAAH/gB//////wfAAPg+AAAB/4Pg////AAHwAAHwf/////8HwAD4PgAAAf+D4P///wAB8AAB8H//////B8AA+D4AAAH/g+D///8AAfAAAfB//////wfAAPg+AAAB/4Pg////AAHwAAHwf/////8HwAD4PgAAAf+D4P///wAB8AAB8H//////B8AA+D4AfB//gAD/wAD4PgB/wf///////wfAAPg+AHwf/4AA/8AA+D4Af8H///////8HwAD4PgB8H/+AAP/AAPg+AH/B////////B8AA+D4AfB//gAD/wAD4PgB/wf///////wfAAPg+AHwf/4AA/8AA+D4Af8H///////8H///4PgAAHgAD4AAAAAfAD4AB////////B///+D4AAB4AA+AAAAAHwA+AAf///////wf///g+AAAeAAPgAAAAB8APgAH///////8H///4PgAAHgAD4AAAAAfAD4AB////////B///+D4AAB4AA+AAAAAHwA+AAf///////wAAAAA//4P////g///gAAAPgD4P//////8AAAAAP/+D////4P//4AAAD4A+D///////AAAAAD//g////+D//+AAAA+APg///////wAAAAA//4P////g///gAAAPgD4P//////8AAAAAP/+D////4P//4AAAD4A+D/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////",
+        "geometry": [
+            200,
+            200
+        ],
+        "decoded": {
+            "code": 1,
+            "msg": "识别成功",
+            "data": "wxp://legacy-formats?a=1&b=two+words#frag"
+        }
+    },
+    {
+        "name": "qr_wbmp_long_dimension",
+        "blob": "AACAgICAgICBSIFI//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAD4PgB/wA/8AAB8H/gAAAAB//////wAAAAA+D4Af8AP/AAAfB/4AAAAAf/////8AAAAAPg+AH/AD/wAAHwf+AAAAAH//////AAAAAD4PgB/wA/8AAB8H/gAAAAB//////wAAAAA+D4Af8AP/AAAfB/4AAAAAf/////8H///4P/B8AfAD/wfD///+D///8H//////B///+D/wfAHwA/8Hw////g////B//////wf///g/8HwB8AP/B8P///4P///wf/////8H///4P/B8AfAD/wfD///+D///8H//////B///+D/wfAHwA/8Hw////g////B//////wfAAPg//4PgAHwf+AAA//4PgAHwf/////8HwAD4P/+D4AB8H/gAAP/+D4AB8H//////B8AA+D//g+AAfB/4AAD//g+AAfB//////wfAAPg//4PgAHwf+AAA//4PgAHwf/////8HwAD4P/+D4AB8H/gAAP/+D4AB8H//////B8AA+D/wfAAP/B8AP+AAPg+AAfB//////wfAAPg/8HwAD/wfAD/gAD4PgAHwf/////8HwAD4P/B8AA/8HwA/4AA+D4AB8H//////B8AA+D/wfAAP/B8AP+AAPg+AAfB//////wfAAPg/8HwAD/wfAD/gAD4PgAHwf/////8HwAD4Pg//4A/////AHwA+D4AB8H//////B8AA+D4P/+AP////wB8APg+AAfB//////wfAAPg+D//gD////8AfAD4PgAHwf/////8HwAD4Pg//4A/////AHwA+D4AB8H//////B///+D4AfAH//B8AP+D//g////B//////wf///g+AHwB//wfAD/g//4P///wf/////8H///4PgB8Af/8HwA/4P/+D///8H//////B///+D4AfAH//B8AP+D//g////B//////wf///g+AHwB//wfAD/g//4P///wf/////8AAAAAPg+D4fB8HwfD4Pg+AAAAAH//////AAAAAD4Pg+HwfB8Hw+D4PgAAAAB//////wAAAAA+D4Ph8HwfB8Pg+D4AAAAAf/////8AAAAAPg+D4fB8HwfD4Pg+AAAAAH//////AAAAAD4Pg+HwfB8Hw+D4PgAAAAB/////////////8H/gAAP/+AAfAD////////////////////B/4AAD//gAHwA////////////////////wf+AAA//4AB8AP///////////////////8H/gAAP/+AAfAD////////////////////B/4AAD//gAHwA/////////////+AAAAAHwfB//g+AAA+D4P/AH//B///////gAAAAB8Hwf/4PgAAPg+D/wB//wf//////4AAAAAfB8H/+D4AAD4Pg/8Af/8H//////+AAAAAHwfB//g+AAA+D4P/AH//B///////gAAAAB8Hwf/4PgAAPg+D/wB//wf/////8HwAAHwfAAAf+D4Pg8HwA+D///8H//////B8AAB8HwAAH/g+D4PB8APg////B//////wfAAAfB8AAB/4Pg+DwfAD4P///wf/////8HwAAHwfAAAf+D4Pg8HwA+D///8H//////B8AAB8HwAAH/g+D4PB8APg////B//////wf/8PgAAHweAAAA/8Pg//4Af8AP//////8H//D4AAB8HgAAAP/D4P/+AH/AD///////B//w+AAAfB4AAAD/w+D//gB/wA///////wf/8PgAAHweAAAA/8Pg//4Af8AP//////8H//D4AAB8HgAAAP/D4P/+AH/AD////////8H/B8AAf//wfAAAPB/4AA+AAfB////////B/wfAAH//8HwAADwf+AAPgAHwf///////wf8HwAB///B8AAA8H/gAD4AB8H///////8H/B8AAf//wfAAAPB/4AA+AAfB////////B/wfAAH//8HwAADwf+AAPgAHwf/////8AP/D4P/B///AD///D4AfB8AA+D///////AD/w+D/wf//wA///w+AHwfAAPg///////wA/8Pg/8H//8AP//8PgB8HwAD4P//////8AP/D4P/B///AD///D4AfB8AA+D///////B/4P//4Af+APg+AH/+AHwAB/wAB//////wf+D//+AH/gD4PgB//gB8AAf8AAf/////8H/g///gB/4A+D4Af/4AfAAH/AAH//////B/4P//4Af+APg+AH/+AHwAB/wAB//////wf+D//+AH/gD4PgB//gB8AAf8AAf/////8H//AAP/AAH/+D4P/D4PgB/4f+D///////B//wAD/wAB//g+D/w+D4Af+H/g///////wf/8AA/8AAf/4Pg/8Pg+AH/h/4P//////8H//AAP/AAH/+D4P/D4PgB/4f+D///////B//wAD/wAB//g+D/w+D4Af+H/g///////wA+Dwf///weD/wAB/wA/8H/h8AAf/////8APg8H///8Hg/8AAf8AP/B/4fAAH//////AD4PB////B4P/AAH/AD/wf+HwAB//////wA+Dwf///weD/wAB/wA/8H/h8AAf/////8APg8H///8Hg/8AAf8AP/B/4fAAH//////+D4AAAHwfB//g+AHw+D/wfAAPg////////g+AAAB8Hwf/4PgB8Pg/8HwAD4P///////4PgAAAfB8H/+D4AfD4P/B8AA+D///////+D4AAAHwfB//g+AHw+D/wfAAPg////////g+AAAB8Hwf/4PgB8Pg/8HwAD4P//////8HwfAH/gB8AA////gAAAf+D//B8H//////B8HwB/4AfAAP///4AAAH/g//wfB//////wfB8Af+AHwAD///+AAAB/4P/8Hwf/////8HwfAH/gB8AA////gAAAf+D//B8H//////B8HwB/4AfAAP///4AAAH/g//wfB//////wAB8AA+AAAAAAP//////8H/h8H///////8AAfAAPgAAAAAD///////B/4fB////////AAHwAD4AAAAAA///////wf+Hwf///////wAB8AA+AAAAAAP//////8H/h8H///////8AAfAAPgAAAAAD///////B/4fB////////AD4AB8H//B/wf///wB8AAA+HwA///////wA+AAfB//wf8H///8AfAAAPh8AP//////8APgAHwf/8H/B////AHwAAD4fAD///////AD4AB8H//B/wf///wB8AAA+HwA///////wA+AAfB//wf8H///8AfAAAPh8AP//////8H/g8AP/AD//AD4Af/4PgB8AA/////////B/4PAD/wA//wA+AH/+D4AfAAP////////wf+DwA/8AP/8APgB//g+AHwAD////////8H/g8AP/AD//AD4Af/4PgB8AA/////////B8AP///wA//wfAAHwB8H/g/4PgB//////wfAD///8AP/8HwAB8AfB/4P+D4Af/////8HwA////AD//B8AAfAHwf+D/g+AH//////B8AP///wA//wfAAHwB8H/g/4PgB//////wfAD///8AP/8HwAB8AfB/4P+D4Af/////8H/g8AP/AAAAAAHwA///gB/4AAD///////B/4PAD/wAAAAAB8AP//4Af+AAA///////wf+DwA/8AAAAAAfAD//+AH/gAAP//////8H/g8AP/AAAAAAHwA///gB/4AAD///////B/4PAD/wAAAAAB8AP//4Af+AAA///////wfB///B8H/gAAAAAAAfAAAP+AAP//////8Hwf//wfB/4AAAAAAAHwAAD/gAD///////B8H//8Hwf+AAAAAAAB8AAA/4AA///////wfB///B8H/gAAAAAAAfAAAP+AAP//////8Hwf//wfB/4AAAAAAAHwAAD/gAD///////B8AP+D4AA+HwAAD4A+D4AAAAP/B//////wfAD/g+AAPh8AAA+APg+AAAAD/wf/////8HwA/4PgAD4fAAAPgD4PgAAAA/8H//////B8AP+D4AA+HwAAD4A+D4AAAAP/B//////wfAD/g+AAPh8AAA+APg+AAAAD/wf////////////g//4AB8AAAAH/g//4f+AH////////////4P/+AAfAAAAB/4P/+H/gB////////////+D//gAHwAAAAf+D//h/4Af////////////g//4AB8AAAAH/g//4f+AH////////////4P/+AAfAAAAB/4P/+H/gB//////wAAAAA+D4P+AHwAB8AfAD4Ph/////////8AAAAAPg+D/gB8AAfAHwA+D4f/////////AAAAAD4Pg/4AfAAHwB8APg+H/////////wAAAAA+D4P+AHwAB8AfAD4Ph/////////8AAAAAPg+D/gB8AAfAHwA+D4f/////////B///+D4PgB/wfB8H/AAAP/+HwA///////wf///g+D4Af8HwfB/wAAD//h8AP//////8H///4Pg+AH/B8Hwf8AAA//4fAD///////B///+D4PgB/wfB8H/AAAP/+HwA///////wf///g+D4Af8HwfB/wAAD//h8AP//////8HwAD4Pg/8AA+D4Af/4PgAAAf+AH//////B8AA+D4P/AAPg+AH/+D4AAAH/gB//////wfAAPg+D/wAD4PgB//g+AAAB/4Af/////8HwAD4Pg/8AA+D4Af/4PgAAAf+AH//////B8AA+D4AAAH/g+D///8AAfAAAfB//////wfAAPg+AAAB/4Pg////AAHwAAHwf/////8HwAD4PgAAAf+D4P///wAB8AAB8H//////B8AA+D4AAAH/g+D///8AAfAAAfB//////wfAAPg+AAAB/4Pg////AAHwAAHwf/////8HwAD4PgB8H/+AAP/AAPg+AH/B////////B8AA+D4AfB//gAD/wAD4PgB/wf///////wfAAPg+AHwf/4AA/8AA+D4Af8H///////8HwAD4PgB8H/+AAP/AAPg+AH/B////////B8AA+D4AfB//gAD/wAD4PgB/wf///////wf///g+AAAeAAPgAAAAB8APgAH///////8H///4PgAAHgAD4AAAAAfAD4AB////////B///+D4AAB4AA+AAAAAHwA+AAf///////wf///g+AAAeAAPgAAAAB8APgAH///////8H///4PgAAHgAD4AAAAAfAD4AB////////AAAAAD//g////+D//+AAAA+APg///////wAAAAA//4P////g///gAAAPgD4P//////8AAAAAP/+D////4P//4AAAD4A+D///////AAAAAD//g////+D//+AAAA+APg///////wAAAAA//4P////g///gAAAPgD4P////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+        "geometry": [
+            200,
+            200
+        ],
+        "decoded": {
+            "code": 1,
+            "msg": "识别成功",
+            "data": "wxp://legacy-formats?a=1&b=two+words#frag"
+        }
+    }
+]

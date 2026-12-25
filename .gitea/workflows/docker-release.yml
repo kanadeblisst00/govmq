@@ -1,0 +1,222 @@
+name: 发布 Docker 镜像
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 要重新发布的现有版本标签
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  GOPROXY: https://goproxy.cn,direct
+  # 可在 Gitea 仓库/组织 Variables 中设置 CONTAINER_REGISTRY 与 IMAGE_NAME；
+  # 未配置时默认从当前 Gitea 实例地址 (gitea.server_url) 与仓库名 (gitea.repository) 推导。
+
+jobs:
+  build_amd64:
+    name: 构建 amd64 镜像
+    runs-on: ubuntu-24.04-amd64
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+
+    steps:
+      - name: 检出代码
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          SOURCE_URL: ${{ gitea.server_url }}/${{ gitea.repository }}.git
+          REVISION: ${{ gitea.sha }}
+          SOURCE_REF: ${{ gitea.ref }}
+        run: |
+          set -euo pipefail
+
+          git init .
+          git remote remove origin 2>/dev/null || true
+          git remote add origin "${SOURCE_URL}"
+          git -c credential.helper= \
+            -c 'credential.helper=!f() { printf "%s\n" "username=x-access-token" "password=$GITEA_TOKEN"; }; f' \
+            fetch --no-tags --depth=1 origin "${SOURCE_REF}"
+          git checkout --force --detach "${REVISION}"
+          git clean -ffdx
+          test "$(git rev-parse HEAD)" = "${REVISION}"
+
+      - name: 准备构建与检查依赖镜像
+        run: bash .gitea/scripts/prepare-release.sh
+
+      - name: 定位发布标签
+        id: source
+        env:
+          TARGET_TAG: ${{ inputs.tag || gitea.ref_name }}
+          EVENT_NAME: ${{ gitea.event_name }}
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: bash "$VMQ_RELEASE_TOOLS/resolve-release.sh"
+
+      - name: 构建并执行隔离回归检查
+        run: bash "$VMQ_RELEASE_TOOLS/check.sh"
+
+      - name: 解析镜像仓库与名称
+        env:
+          SERVER_URL: ${{ gitea.server_url }}
+          CONFIGURED_REGISTRY: ${{ vars.CONTAINER_REGISTRY }}
+          CONFIGURED_IMAGE_NAME: ${{ vars.IMAGE_NAME }}
+          REPOSITORY: ${{ gitea.repository }}
+        run: |
+          set -euo pipefail
+          registry="${CONFIGURED_REGISTRY:-${SERVER_URL#*://}}"
+          registry="${registry%%/*}"
+          image_name="${CONFIGURED_IMAGE_NAME:-${REPOSITORY}}"
+          image_name="$(printf '%s' "${image_name}" | tr '[:upper:]' '[:lower:]')"
+          echo "REGISTRY=${registry}" >> "$GITEA_ENV"
+          echo "IMAGE_NAME=${image_name}" >> "$GITEA_ENV"
+
+      - name: 登录 Gitea Container Registry
+        env:
+          REGISTRY_USERNAME: ${{ gitea.repository_owner }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "${REGISTRY_TOKEN}" | docker login "${REGISTRY}" \
+            --username "${REGISTRY_USERNAME}" \
+            --password-stdin
+
+      - name: 复用宿主机镜像，按 digest 构建并推送
+        id: build
+        env:
+          VERSION: ${{ inputs.tag || gitea.ref_name }}
+          SOURCE_URL: ${{ gitea.server_url }}/${{ gitea.repository }}
+          REVISION: ${{ steps.source.outputs.revision }}
+        run: bash "$VMQ_RELEASE_TOOLS/docker-release-build.sh" amd64
+
+  build_arm64:
+    name: 构建 arm64 镜像
+    runs-on: ubuntu-24.04-arm64
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+
+    steps:
+      - name: 检出代码
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          SOURCE_URL: ${{ gitea.server_url }}/${{ gitea.repository }}.git
+          REVISION: ${{ gitea.sha }}
+          SOURCE_REF: ${{ gitea.ref }}
+        run: |
+          set -euo pipefail
+
+          git init .
+          git remote remove origin 2>/dev/null || true
+          git remote add origin "${SOURCE_URL}"
+          git -c credential.helper= \
+            -c 'credential.helper=!f() { printf "%s\n" "username=x-access-token" "password=$GITEA_TOKEN"; }; f' \
+            fetch --no-tags --depth=1 origin "${SOURCE_REF}"
+          git checkout --force --detach "${REVISION}"
+          git clean -ffdx
+          test "$(git rev-parse HEAD)" = "${REVISION}"
+
+      - name: 准备构建与检查依赖镜像
+        run: bash .gitea/scripts/prepare-release.sh
+
+      - name: 定位发布标签
+        id: source
+        env:
+          TARGET_TAG: ${{ inputs.tag || gitea.ref_name }}
+          EVENT_NAME: ${{ gitea.event_name }}
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: bash "$VMQ_RELEASE_TOOLS/resolve-release.sh"
+
+      - name: 构建并执行隔离回归检查
+        run: bash "$VMQ_RELEASE_TOOLS/check.sh"
+
+      - name: 解析镜像仓库与名称
+        env:
+          SERVER_URL: ${{ gitea.server_url }}
+          CONFIGURED_REGISTRY: ${{ vars.CONTAINER_REGISTRY }}
+          CONFIGURED_IMAGE_NAME: ${{ vars.IMAGE_NAME }}
+          REPOSITORY: ${{ gitea.repository }}
+        run: |
+          set -euo pipefail
+          registry="${CONFIGURED_REGISTRY:-${SERVER_URL#*://}}"
+          registry="${registry%%/*}"
+          image_name="${CONFIGURED_IMAGE_NAME:-${REPOSITORY}}"
+          image_name="$(printf '%s' "${image_name}" | tr '[:upper:]' '[:lower:]')"
+          echo "REGISTRY=${registry}" >> "$GITEA_ENV"
+          echo "IMAGE_NAME=${image_name}" >> "$GITEA_ENV"
+
+      - name: 登录 Gitea Container Registry
+        env:
+          REGISTRY_USERNAME: ${{ gitea.repository_owner }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "${REGISTRY_TOKEN}" | docker login "${REGISTRY}" \
+            --username "${REGISTRY_USERNAME}" \
+            --password-stdin
+
+      - name: 复用宿主机镜像，按 digest 构建并推送
+        id: build
+        env:
+          VERSION: ${{ inputs.tag || gitea.ref_name }}
+          SOURCE_URL: ${{ gitea.server_url }}/${{ gitea.repository }}
+          REVISION: ${{ steps.source.outputs.revision }}
+        run: bash "$VMQ_RELEASE_TOOLS/docker-release-build.sh" arm64
+
+  publish:
+    name: 发布多架构镜像
+    needs:
+      - build_amd64
+      - build_arm64
+    runs-on: ubuntu-24.04-amd64
+
+    steps:
+      - name: 解析镜像仓库与名称
+        env:
+          SERVER_URL: ${{ gitea.server_url }}
+          CONFIGURED_REGISTRY: ${{ vars.CONTAINER_REGISTRY }}
+          CONFIGURED_IMAGE_NAME: ${{ vars.IMAGE_NAME }}
+          REPOSITORY: ${{ gitea.repository }}
+        run: |
+          set -euo pipefail
+          registry="${CONFIGURED_REGISTRY:-${SERVER_URL#*://}}"
+          registry="${registry%%/*}"
+          image_name="${CONFIGURED_IMAGE_NAME:-${REPOSITORY}}"
+          image_name="$(printf '%s' "${image_name}" | tr '[:upper:]' '[:lower:]')"
+          echo "REGISTRY=${registry}" >> "$GITEA_ENV"
+          echo "IMAGE_NAME=${image_name}" >> "$GITEA_ENV"
+
+      - name: 登录 Gitea Container Registry
+        env:
+          REGISTRY_USERNAME: ${{ gitea.repository_owner }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "${REGISTRY_TOKEN}" | docker login "${REGISTRY}" \
+            --username "${REGISTRY_USERNAME}" \
+            --password-stdin
+
+      - name: 合并并推送多架构清单
+        env:
+          AMD64_DIGEST: ${{ needs.build_amd64.outputs.digest }}
+          ARM64_DIGEST: ${{ needs.build_arm64.outputs.digest }}
+          VERSION: ${{ inputs.tag || gitea.ref_name }}
+        run: |
+          set -euo pipefail
+          image="${REGISTRY}/${IMAGE_NAME}"
+
+          docker buildx version
+          docker buildx imagetools create \
+            --tag "${image}:${VERSION}" \
+            "${image}@${AMD64_DIGEST}" \
+            "${image}@${ARM64_DIGEST}"
+
+          docker buildx imagetools create \
+            --tag "${image}:latest" \
+            "${image}@${AMD64_DIGEST}" \
+            "${image}@${ARM64_DIGEST}"
+
+          docker buildx imagetools inspect "${image}:${VERSION}"

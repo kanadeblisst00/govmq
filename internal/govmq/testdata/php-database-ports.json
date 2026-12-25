@@ -1,0 +1,107 @@
+[
+    {
+        "raw": "5432",
+        "normalized": "5432",
+        "connected": true
+    },
+    {
+        "raw": "05432",
+        "normalized": "05432",
+        "connected": true
+    },
+    {
+        "raw": "0000005432",
+        "normalized": "0000005432",
+        "connected": true
+    },
+    {
+        "raw": "+5432",
+        "normalized": "+5432",
+        "connected": true
+    },
+    {
+        "raw": " 5432 ",
+        "normalized": "5432",
+        "connected": true
+    },
+    {
+        "raw": "5432\t",
+        "normalized": "5432",
+        "connected": true
+    },
+    {
+        "raw": "5432junk",
+        "normalized": "5432junk",
+        "connected": false
+    },
+    {
+        "raw": "0",
+        "normalized": "0",
+        "connected": false
+    },
+    {
+        "raw": "65536",
+        "normalized": "65536",
+        "connected": false
+    },
+    {
+        "raw": "-1",
+        "normalized": "-1",
+        "connected": false
+    },
+    {
+        "raw": "+05432",
+        "normalized": "+05432",
+        "connected": true
+    },
+    {
+        "raw": "\f5432",
+        "normalized": "\f5432",
+        "connected": true
+    },
+    {
+        "raw": "5432\f",
+        "normalized": "5432\f",
+        "connected": true
+    },
+    {
+        "raw": "\u000b5432\u000b",
+        "normalized": "5432",
+        "connected": true
+    },
+    {
+        "raw": "\r\n5432\r\n",
+        "normalized": "5432",
+        "connected": true
+    },
+    {
+        "raw": "0x1538",
+        "normalized": "0x1538",
+        "connected": false
+    },
+    {
+        "raw": "5.432e3",
+        "normalized": "5.432e3",
+        "connected": false
+    },
+    {
+        "raw": "+ 5432",
+        "normalized": "+ 5432",
+        "connected": false
+    },
+    {
+        "raw": "-05432",
+        "normalized": "-05432",
+        "connected": false
+    },
+    {
+        "raw": "5432,5432",
+        "normalized": "5432,5432",
+        "connected": false
+    },
+    {
+        "raw": " +0005432 ",
+        "normalized": "+0005432",
+        "connected": true
+    }
+]

@@ -1,0 +1,143 @@
+[
+    {
+        "name": "current",
+        "since": 1800000000,
+        "throws": false,
+        "valid": true,
+        "cleared": false,
+        "restored_valid": true
+    },
+    {
+        "name": "within_age",
+        "since": 1799971300,
+        "throws": false,
+        "valid": true,
+        "cleared": false,
+        "restored_valid": true
+    },
+    {
+        "name": "expired",
+        "since": 1799971200,
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "future",
+        "since": 1800000060,
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "minimum_integer",
+        "since": -9223372036854775808,
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "maximum_integer",
+        "since": 9223372036854775807,
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "zero",
+        "since": 0,
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "null_time",
+        "since": null,
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "string_time",
+        "since": "1800000000",
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "fractional_time",
+        "since": 1800000000.5,
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "missing_time",
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "empty_user",
+        "since": 1800000000,
+        "user": "",
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "null_user",
+        "since": 1800000000,
+        "user": null,
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "password_changed",
+        "since": 1800000000,
+        "change": "pass",
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "username_changed",
+        "since": 1800000000,
+        "change": "user",
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "missing_credentials",
+        "since": 1800000000,
+        "credentials": null,
+        "throws": false,
+        "valid": false,
+        "cleared": true,
+        "restored_valid": false
+    },
+    {
+        "name": "database_failure",
+        "since": 1800000000,
+        "database_failure": true,
+        "throws": true,
+        "valid": false,
+        "cleared": false,
+        "restored_valid": true
+    }
+]

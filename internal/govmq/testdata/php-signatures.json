@@ -1,0 +1,194 @@
+[
+    {
+        "mode": "MD5",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-plain",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "plain",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "c5af481d26f7af8556e8bc442b84b0c7"
+    },
+    {
+        "mode": "MD5",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-中文_日本語_😀",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "中文_日本語_😀",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "ac0dde7791b8d1425ac9e8c3953fb7d4"
+    },
+    {
+        "mode": "MD5",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-a+b & empty= #?\/%25",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "a+b & empty= #?\/%25",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "696bc64a6853e0d67435e8b8dc5e4a50"
+    },
+    {
+        "mode": "MD5",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-<img src=x>'\"",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "<img src=x>'\"",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "3cf3fd6b471fdbd812c58dae179fd832"
+    },
+    {
+        "mode": "MD5",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-true",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "true",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "81e65b463edc27d57b0cd8beef66056b"
+    },
+    {
+        "mode": "MD5",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-0",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "0",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "c1ae4de41df857e2a1d5487d27404e27"
+    },
+    {
+        "mode": "HMAC-SHA256",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-plain",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "plain",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "c6edcadddc61363833df52651ffdc77b5e7f008ce06a88efa693fac13a926869"
+    },
+    {
+        "mode": "HMAC-SHA256",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-中文_日本語_😀",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "中文_日本語_😀",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "6fea179d515b48e65d5a7af4eb9b6744a4124caf11fdb7526f9770b49af59805"
+    },
+    {
+        "mode": "HMAC-SHA256",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-a+b & empty= #?\/%25",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "a+b & empty= #?\/%25",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "65128a33f73cc18b4601dc912b830d4962e6f12a558a9a34c50c68f15fb74aa3"
+    },
+    {
+        "mode": "HMAC-SHA256",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-<img src=x>'\"",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "<img src=x>'\"",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "40ea1ed6301b500a49ee057adcf32dd952571b3109b7bb3cbe12a7bea161230a"
+    },
+    {
+        "mode": "HMAC-SHA256",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-true",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "true",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "92bb62e7a009011337b4a6ff0901e00d9ce2de3be55c308913170b25519bcf95"
+    },
+    {
+        "mode": "HMAC-SHA256",
+        "key": "  true+&key  ",
+        "params": {
+            "pid": "1000",
+            "out_trade_no": "GO-0",
+            "type": "wxpay",
+            "money": "19.99",
+            "name": "0",
+            "notify_url": "https:\/\/merchant.example\/notify?a=1",
+            "return_url": "https:\/\/merchant.example\/return",
+            "sitename": "shop_with_underscore",
+            "isHtml": "0"
+        },
+        "sign": "528faf73325a505125ce05cd6cbec9696cac29c348c349d2bd2532f9c5edab26"
+    }
+]

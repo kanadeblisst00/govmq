@@ -1,0 +1,48 @@
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('assert/strict');
+const pending = [], reloads = [], messages = [];
+const $ = () => ({});
+$.post = (url, data, callback) => {
+    const request = {url, data, callback}; pending.push(request);
+    return {fail(handler) { request.fail = handler; return this; }};
+};
+const context = {$, layui: {use() {}}, layer: {msg(message) { messages.push(message); }}};
+vm.runInNewContext(fs.readFileSync('public/admin/addwxqrcode.html', 'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1], context);
+context.mytable = {reload(options) { reloads.push(options); }};
+context.addQrRow('weixin://fixture?a=1&b=two+words%25', '6.00');
+context.addQrRow('weixin://fixture?duplicate', '5.00');
+const firstUid = context.imgs[0].uid;
+context.saveqr(); context.saveqr();
+assert.equal(pending.length, 1, '保存进行中重复点击不能再次提交');
+assert.equal(new URLSearchParams(pending[0].data).get('pay_url'), 'weixin://fixture?a=1&b=two+words%25');
+pending[0].callback({code: 1});
+assert.equal(context.imgs.length, 1, '已确认保存的行立即移除');
+assert(!context.imgs.some(row => row.uid === firstUid));
+assert.equal(reloads.at(-1).page.curr, 1, '队列减少后重置分页，避免空白页');
+pending[1].callback({code: -1, msg: '金额已存在'});
+assert.equal(context.qrSaving, false, '业务失败解除保存锁');
+assert.equal(context.imgs.length, 1, '失败行保留以便修改');
+context.imgs[0].money = '7.00'; context.saveqr();
+assert.equal(new URLSearchParams(pending[2].data).get('price'), '7.00', '重试只提交尚未成功的行');
+pending[2].fail();
+assert.equal(context.qrSaving, false, '网络失败解除保存锁并保留数据');
+assert.equal(context.imgs.length, 1);
+context.saveqr();
+context.addQrRow('weixin://fixture?added-during-save', '8.00');
+pending[3].callback({code: 1});
+assert.equal(context.imgs.length, 1, '批次结束不清空用户后来加入的行');
+assert.equal(context.imgs[0].money, '8.00');
+assert.equal(context.qrSaving, false);
+context.addQrRow('weixin://fixture?later', '9.00');
+context.saveqr();
+context.imgs[0].money = '8.50';
+context.imgs[1].money = '8.50';
+pending[4].callback({code: 1});
+assert.equal(pending.length, 5, '不发送验证后又被改动的金额');
+assert.deepEqual(Array.from(context.imgs, row => row.money), ['8.50', '8.50'], '已提交行的新编辑仍待核对');
+assert.equal(context.qrSaving, false);
+for (const amount of ['0', '0.00', '100000000', '1.123']) {
+    assert.equal(context.checkRate(amount), false, '与服务端金额边界一致');
+}
+console.log('二维码批量部分失败与重试检查通过');

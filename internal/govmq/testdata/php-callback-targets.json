@@ -1,0 +1,275 @@
+[
+  {
+    "url": "http://8.8.8.8",
+    "host": "8.8.8.8",
+    "uri": "/",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/",
+    "host": "8.8.8.8",
+    "uri": "/",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8?",
+    "host": "8.8.8.8",
+    "uri": "/?",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8?x=1",
+    "host": "8.8.8.8",
+    "uri": "/?x=1",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/notify",
+    "host": "8.8.8.8",
+    "uri": "/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a/./notify",
+    "host": "8.8.8.8",
+    "uri": "/a/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a/../notify",
+    "host": "8.8.8.8",
+    "uri": "/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a/../../notify",
+    "host": "8.8.8.8",
+    "uri": "/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/./notify",
+    "host": "8.8.8.8",
+    "uri": "/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/../notify",
+    "host": "8.8.8.8",
+    "uri": "/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a/.",
+    "host": "8.8.8.8",
+    "uri": "/a/",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a/..",
+    "host": "8.8.8.8",
+    "uri": "/",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a/b/../",
+    "host": "8.8.8.8",
+    "uri": "/a/",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a//../notify",
+    "host": "8.8.8.8",
+    "uri": "/a/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8//a/../notify",
+    "host": "8.8.8.8",
+    "uri": "//notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a/.../notify",
+    "host": "8.8.8.8",
+    "uri": "/a/.../notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/%2e/notify",
+    "host": "8.8.8.8",
+    "uri": "/%2e/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a/%2e%2e/notify",
+    "host": "8.8.8.8",
+    "uri": "/a/%2e%2e/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a/../notify?raw=%zz&dot=/../",
+    "host": "8.8.8.8",
+    "uri": "/notify?raw=%zz&dot=/../",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/a%zz/../notify",
+    "host": "8.8.8.8",
+    "uri": "/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8//a%zz/../notify",
+    "host": "8.8.8.8",
+    "uri": "//notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8/%zz",
+    "host": "8.8.8.8",
+    "uri": "/%zz",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8//%zz/notify",
+    "host": "8.8.8.8",
+    "uri": "//%zz/notify",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8:/a/../notify?x=%00",
+    "host": "8.8.8.8",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8:80/a/../notify?x=%00",
+    "host": "8.8.8.8",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8:00080/a/../notify?x=%00",
+    "host": "8.8.8.8",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8:443/a/../notify?x=%00",
+    "host": "8.8.8.8:443",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://8.8.8.8:00443/a/../notify?x=%00",
+    "host": "8.8.8.8:443",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://merchant.example:80/a/../notify?x=%00",
+    "host": "merchant.example",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://MERCHANT.example:80/a/../notify?x=%00",
+    "host": "MERCHANT.example",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "HTTP://merchant.example:80/a/../notify?x=%00",
+    "host": "merchant.example",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://merchant.example.:80/a/../notify?x=%00",
+    "host": "merchant.example.",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "https://merchant.example:443/a/../notify?x=%00",
+    "host": "merchant.example",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "https://merchant.example:00443/a/../notify?x=%00",
+    "host": "merchant.example",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "https://merchant.example:80/a/../notify?x=%00",
+    "host": "merchant.example:80",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://[2001:4860:4860::8888]:80/a/../notify?x=%00",
+    "host": "[2001:4860:4860::8888]",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "http://[2001:4860:4860::8888]:00443/a/../notify?x=%00",
+    "host": "[2001:4860:4860::8888]:443",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "https://[2001:4860:4860::8888]:00443/a/../notify?x=%00",
+    "host": "[2001:4860:4860::8888]",
+    "uri": "/notify?x=%00",
+    "error": "",
+    "body": "success"
+  },
+  {
+    "url": "https://merchant.example:00443//%zz/notify",
+    "host": "merchant.example",
+    "uri": "//%zz/notify",
+    "error": "",
+    "body": "success"
+  }
+]

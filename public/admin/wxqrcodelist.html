@@ -1,0 +1,89 @@
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">QR INVENTORY · MANAGE</span>
+        <h1>定额微信收款码管理</h1>
+        <p>查看与维护已入库的各面额微信收款码。下单实付金额命中定额码时将优先展示对应免输金额二维码。</p>
+    </div>
+    <button type="button" class="layui-btn" onclick="window.govmqLoadPage && govmqLoadPage('admin/addwxqrcode.html', '微信二维码 · 添加')">
+        <i class="layui-icon layui-icon-addition"></i>批量添加定额码
+    </button>
+</section>
+
+<section class="ledger-surface">
+    <div class="layui-form ledger-toolbar" action="">
+        <div class="ledger-filters">
+            <div class="filter-group">
+                <label for="sort">面额排序</label>
+                <div class="filter-select-wrap">
+                    <select id="sort" lay-verify="required" lay-filter="sort">
+                        <option value="asc" selected>金额从小到大</option>
+                        <option value="desc">金额从大到小</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table id="demo" lay-filter="test"></table>
+</section>
+
+<script type="text/html" id="barDemo">
+    <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+
+<script>
+
+    function wxQrcodeListWhere() {
+        return {
+            type: 1,
+            sort: $("#sort").val() || "asc"
+        };
+    }
+
+    var myTable,table,form;
+    layui.use(['form','table','laydate'], function(){
+        table = layui.table;
+        form = layui.form;
+
+        myTable = table.render({
+            elem: '#demo'
+            ,url: 'admin/index/getPayQrcodes'
+            ,where: wxQrcodeListWhere()
+            ,cols: [[
+                {field: 'state', title: '收款码预览', minWidth: 200, templet: function(d){
+                        return '<img src="enQrcode?url=' + govmqEscapeHtml(encodeURIComponent(d.pay_url || '')) + '"/>';
+                    }
+                },
+                {field: 'price', title: '绑定面额 (元)', minWidth: 140},
+                {title: '操作', width: 110, align: 'center', toolbar: '#barDemo'}
+            ]]
+            ,page:true
+            ,skin: 'line'
+        });
+
+        form.on('select(sort)', function () {
+            myTable.reload({
+                where: wxQrcodeListWhere(),
+                page: { curr: 1 }
+            });
+        });
+
+        table.on('tool(test)', function(obj){
+            var data = obj.data
+                ,layEvent = obj.event;
+            if(layEvent === 'del'){
+                layer.confirm('确定要删除该定额二维码吗？', {skin: 'govmq-dialog-danger'}, function(index){
+                    layer.close(index);
+                    $.post("admin/index/delPayQrcode","id="+data.id,function (data) {
+                        if (data.code==1){
+                            obj.del();
+                        }
+                        layer.msg(data.msg, {skin: data.code === 1 ? 'govmq-message-success' : 'govmq-message-danger'});
+                    });
+                });
+            }
+        });
+
+        form.render();
+    });
+</script>

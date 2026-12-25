@@ -1,0 +1,108 @@
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">MONITORING · HEARTBEAT</span>
+        <h1>监控端连接与绑定</h1>
+        <p>实时检视微信收款监听客户端在线状态，并通过安全绑定二维码完成设备配对。</p>
+    </div>
+</section>
+
+<div class="layui-form monitor-grid" action="">
+    <div class="monitor-stack">
+        <section class="content-card">
+            <header class="content-card-header">
+                <h2>设备在线遥测</h2>
+                <span>超过 60 秒无心跳自动标记为离线</span>
+            </header>
+
+            <div class="field-stack">
+                <label class="field-label" for="jkstate">当前监控状态 <small>jkstate</small></label>
+                <input type="text" id="jkstate" value="" lay-verify="required" placeholder="正在读取监控状态…" autocomplete="off" readonly class="layui-input">
+            </div>
+
+            <div class="field-grid-2">
+                <div>
+                    <label class="field-label" for="lastheart">最后心跳上报 <small>lastheart</small></label>
+                    <input type="text" id="lastheart" lay-verify="required" placeholder="暂无记录" autocomplete="off" readonly class="layui-input">
+                </div>
+                <div>
+                    <label class="field-label" for="lastpay">最后收款推送 <small>lastpay</small></label>
+                    <input type="text" id="lastpay" lay-verify="required" placeholder="暂无记录" autocomplete="off" readonly class="layui-input">
+                </div>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <header class="content-card-header">
+                <h2>手动绑定凭证串</h2>
+                <span>包含通讯密钥，请勿截图外泄</span>
+            </header>
+            <div class="field-stack">
+                <label class="field-label" for="input">服务器地址与密钥组合 <small>host/key</small></label>
+                <input type="text" id="input" lay-verify="required" placeholder="手动配置数据" autocomplete="off" readonly class="layui-input">
+                <p class="field-hint">若监控端设备不便摄像头扫码，可将上方完整配置串直接粘贴至监控端手动绑定输入框中。</p>
+            </div>
+        </section>
+    </div>
+
+    <section class="content-card pairing-card">
+        <header class="content-card-header">
+            <h2>扫码快速绑定</h2>
+            <span>服务端会话受保护渲染</span>
+        </header>
+        <div class="pairing-stage">
+            <img id="pzqrcode" alt="监控端绑定二维码">
+        </div>
+        <ol class="pairing-steps">
+            <li><b>01</b><span>确保手机或常驻设备时间与标准时间误差不超过 5 分钟。</span></li>
+            <li><b>02</b><span>打开 V免签监控端 App，使用扫码配置扫描上方二维码。</span></li>
+            <li><b>03</b><span>开启通知读取与后台常驻权限，刷新本页确认状态变为「运行正常」。</span></li>
+        </ol>
+    </section>
+</div>
+
+<script>
+    layui.use(['form','layer'], function(){
+        var table = layui.table,form = layui.form;
+
+        form.render();
+
+    });
+
+
+    $.post("admin/index/getSettings",function (data) {
+        if (data.code==1){
+            if (data.data.jkstate == -1){
+                $("#jkstate").val("监控端未绑定，请您扫码绑定").attr("class", "layui-input is-danger");
+            }else if (data.data.jkstate == 0){
+                $("#jkstate").val("监控端已掉线，请您检查App是否正常运行").attr("class", "layui-input is-danger");
+            }else if (data.data.jkstate == 1){
+                $("#jkstate").val("运行正常").attr("class", "layui-input is-success");
+            }
+
+            $("#lastheart").val(govmqFormatTime(data.data.lastheart));
+            $("#lastpay").val(govmqFormatTime(data.data.lastpay));
+
+            var img = window.location.host+"/"+data.data.key;
+
+            $("#input").val(img);
+            var image = document.getElementById('pzqrcode');
+            fetch('/admin/index/getmonitorqrcode', {
+                method: 'POST', credentials: 'same-origin', cache: 'no-store',
+                headers: Object.assign({'Content-Type': 'application/json'}, govmqCsrfHeaders()),
+                body: JSON.stringify({host: window.location.host})
+            }).then(function (response) {
+                if (!response.ok || !(response.headers.get('Content-Type') || '').startsWith('image/png')) {
+                    throw new Error('binding_qr_failed');
+                }
+                return response.blob();
+            }).then(function (blob) {
+                if (!image || !image.isConnected) return;
+                var objectUrl = URL.createObjectURL(blob);
+                image.onload = image.onerror = function () { URL.revokeObjectURL(objectUrl); };
+                image.src = objectUrl;
+            }).catch(function () {
+                if (image && image.isConnected) layer.msg('绑定二维码加载失败，请刷新页面后重试');
+            });
+        }
+    });
+</script>

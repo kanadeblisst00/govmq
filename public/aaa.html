@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="csrf-token" content="__ADMIN_CSRF_TOKEN__">
+    <title>V免签 · 商户管理控制台</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="stylesheet" href="layui/css/layui.css" media="all">
+    <link rel="stylesheet" href="css/mint-theme.css?v=20261125-fintech" media="all">
+    <link rel="stylesheet" href="css/admin-theme.css?v=20261225-mcp-modal" media="all">
+</head>
+<body class="govmq-admin">
+<div class="admin-shell">
+    <aside class="admin-sidebar" aria-label="主导航">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">V</span>
+            <span class="brand-copy">
+                <strong>V免签</strong>
+                <small>MERCHANT CONSOLE</small>
+            </span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-caption">概览</div>
+            <a href="javascript:;" class="sidebar-overview is-active" data-url="main.html" data-title="数据总览">
+                <i class="layui-icon layui-icon-console"></i>
+                <span>数据总览</span>
+            </a>
+            <div class="nav-caption">收款与管理</div>
+            <ul class="layui-nav layui-nav-tree" id="v_menu"></ul>
+        </nav>
+        <div class="sidebar-foot">
+            <span class="status-dot"></span>
+            <div>
+                <strong>Go 服务在线</strong>
+                <small>请保持监控端心跳正常</small>
+            </div>
+        </div>
+    </aside>
+
+    <div class="admin-stage">
+        <header class="admin-header">
+            <button class="mobile-menu" type="button" aria-label="打开导航" aria-expanded="false">
+                <i class="layui-icon layui-icon-spread-left"></i>
+            </button>
+            <div class="header-context">
+                <span class="header-eyebrow">控制台</span>
+                <strong id="currentPageTitle">数据总览</strong>
+            </div>
+            <div class="header-actions">
+                <span class="header-date" id="headerDate"></span>
+                <div class="account-menu">
+                    <button type="button" class="account-trigger" aria-expanded="false">
+                        <span class="account-avatar">管</span>
+                        <span>管理员</span>
+                        <i class="layui-icon layui-icon-down"></i>
+                    </button>
+                    <div class="account-dropdown">
+                        <a href="__ADMIN_LOGIN_PATH__?logout=1"><i class="layui-icon layui-icon-logout"></i>退出管理会话</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-content">
+            <div id="LAY_preview" aria-live="polite"></div>
+        </main>
+    </div>
+</div>
+<div class="mobile-shade"></div>
+
+<script src="layui/layui.js?t=1531663423583" charset="utf-8"></script>
+<script src="js/jquery.min.js"></script>
+<script src="js/admin-security.js"></script>
+<script src="js/llqrcode.js" type="text/javascript" charset="utf-8"></script>
+<script src="js/qr-upload.js"></script>
+<script>
+    (function () {
+        var pageIcons = {
+            '系统设置': 'layui-icon-set',
+            '监控端设置': 'layui-icon-cellphone',
+            '邮箱设置': 'layui-icon-release',
+            'MCP 服务': 'layui-icon-component',
+            '订单列表': 'layui-icon-form',
+            '微信二维码': 'layui-icon-cols',
+            'Api说明': 'layui-icon-fonts-code'
+        };
+        var pageDescriptions = {
+            '系统设置': '管理商户参数、收款码、风控规则与管理员账号。',
+            '监控端设置': '查看实时心跳状态并通过二维码完成收款监控端设备绑定。',
+            '邮箱设置': '配置补单提醒及系统通知所使用的 SMTP 发件服务。',
+            'MCP 服务': '签发与撤销独立 MCP Bearer 令牌，配置 Agent 权限范围并查看调用审计。',
+            '订单列表': '按状态与订单号筛选流水，执行手动补单或批次清理。',
+            '微信二维码 · 添加': '批量上传识别微信定额收款码，编辑面额后统一入库。',
+            '微信二维码 · 管理': '按面额排序检索并维护已配置的微信定额收款码。',
+            'Api说明': '查阅网页收银跳转、API 创建订单、回调验签与监控端协议说明。'
+        };
+
+        function closeMobileNav() {
+            $('body').removeClass('nav-open');
+            $('.mobile-menu').attr('aria-expanded', 'false');
+        }
+
+        var navigation = 0;
+        function loadPage(url, title, target) {
+            var request = ++navigation;
+            $('#currentPageTitle').text(title || '管理中心');
+            var preview = $('#LAY_preview').empty().addClass('is-loading');
+            $.get(url, function (markup) {
+                if (request !== navigation) return;
+                preview.removeClass('is-loading').html(markup);
+                if (!$('#LAY_preview > .page-heading').length) {
+                    var heading = $('<section class="page-heading"><div><span class="eyebrow">WORKSPACE</span><h1></h1><p></p></div></section>');
+                    heading.find('h1').text(title || '管理中心');
+                    heading.find('p').text(pageDescriptions[title] || '配置与管理当前功能。');
+                    $('#LAY_preview').prepend(heading);
+                }
+                $('.sidebar-overview').removeClass('is-active');
+                $('#v_menu a').removeClass('is-active');
+                if (target) $(target).addClass('is-active');
+                else if (url === 'main.html') $('.sidebar-overview').addClass('is-active');
+                closeMobileNav();
+            }, 'html').fail(function () {
+                if (request !== navigation) return;
+                preview.removeClass('is-loading').text('页面加载失败，请重新选择菜单重试');
+            });
+        }
+
+        window.govmqLoadPage = loadPage;
+        $('#headerDate').text(new Intl.DateTimeFormat('zh-CN', {
+            month: 'short', day: 'numeric', weekday: 'short'
+        }).format(new Date()));
+
+        $('.mobile-menu').on('click', function () {
+            var open = !$('body').hasClass('nav-open');
+            $('body').toggleClass('nav-open', open);
+            $(this).attr('aria-expanded', open ? 'true' : 'false');
+        });
+        $('.mobile-shade').on('click', closeMobileNav);
+        $('.account-trigger').on('click', function () {
+            var menu = $('.account-menu');
+            menu.toggleClass('is-open');
+            $(this).attr('aria-expanded', menu.hasClass('is-open') ? 'true' : 'false');
+        });
+        $(document).on('click', function (event) {
+            if (!$(event.target).closest('.account-menu').length) {
+                $('.account-menu').removeClass('is-open');
+                $('.account-trigger').attr('aria-expanded', 'false');
+            }
+        });
+
+        layui.use(['layer', 'element'], function () {
+            var layer = layui.layer;
+            $('.admin-content').on('scroll', function () {
+                $('.layui-laydate').not('.layui-laydate-static').remove();
+                $('.layui-table-tips').remove();
+                if ($('.layui-layer-tips')[0]) layer.closeAll('tips');
+            });
+        });
+
+        loadPage('main.html', '数据总览');
+        $('.sidebar-overview').on('click', function () {
+            loadPage('main.html', '数据总览', this);
+        });
+        $('#v_menu').on('click', 'a[data-url]', function () {
+            loadPage($(this).data('url'), $(this).data('title'), this);
+        });
+        layui.use(['element'], function (element) {
+            $.post('getMenu', function (data) {
+                if (data && data.code === -1) {
+                    window.location.href = '__ADMIN_LOGIN_PATH__';
+                    return;
+                }
+                var html = '';
+                data.forEach(function (item) {
+                    var icon = pageIcons[item.name] || 'layui-icon-circle';
+                    if (item.type === 'menu') {
+                        html += '<li class="layui-nav-item">';
+                        html += '<a href="javascript:;"><i class="layui-icon ' + icon + '"></i><span>' + item.name + '</span></a>';
+                        html += '<dl class="layui-nav-child">';
+                        item.node.forEach(function (child) {
+                            html += '<dd><a href="javascript:;" data-url="' + child.url + '" data-title="' + item.name + ' · ' + child.name + '">' + child.name + '</a></dd>';
+                        });
+                        html += '</dl></li>';
+                    } else {
+                        html += '<li class="layui-nav-item"><a href="javascript:;" data-url="' + item.url + '" data-title="' + item.name + '"><i class="layui-icon ' + icon + '"></i><span>' + item.name + '</span></a></li>';
+                    }
+                });
+                $('#v_menu').html(html);
+                element.render();
+            }, 'json');
+        });
+    })();
+</script>
+</body>
+</html>

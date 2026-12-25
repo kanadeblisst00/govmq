@@ -1,0 +1,785 @@
+<section class="page-heading" id="mcpPageRoot">
+    <div>
+        <span class="eyebrow">AGENT ACCESS · MCP</span>
+        <div class="mcp-heading-title">
+            <h1>MCP 服务</h1>
+            <span class="govmq-status" id="mcpStatusBadge">读取中…</span>
+        </div>
+    </div>
+    <div class="mcp-inline-actions">
+        <button type="button" class="layui-btn layui-btn-primary" id="mcpOpenConnectModal">接入配置</button>
+        <button type="button" class="layui-btn layui-btn-primary" id="mcpOpenAuditModal">调用审计</button>
+        <button type="button" class="layui-btn" id="mcpOpenCreateModal">签发令牌</button>
+    </div>
+</section>
+
+<section class="mcp-endpoint-strip">
+    <span class="mcp-endpoint-label">接入端点</span>
+    <code class="mcp-endpoint-url" id="mcpEndpointUrl">/mcp</code>
+    <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpCopyEndpoint">复制</button>
+</section>
+
+<section class="content-card">
+    <header class="content-card-header">
+        <h2>已签发令牌</h2>
+        <div class="mcp-inline-actions">
+            <span id="mcpTokenSummary">共 0 个（有效 0）</span>
+            <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpRefreshTokens">刷新</button>
+        </div>
+    </header>
+    <div class="mcp-table-wrap">
+        <table class="mcp-table">
+            <thead>
+            <tr>
+                <th>名称</th>
+                <th>状态</th>
+                <th>权限</th>
+                <th>创建时间</th>
+                <th>有效期</th>
+                <th>最近使用</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody id="mcpTokensBody">
+            <tr><td colspan="7" class="mcp-empty">加载中…</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="mcp-pager" id="mcpTokenPager" style="display:none;">
+        <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpTokenPrev">上一页</button>
+        <span id="mcpTokenPageInfo">第 1 / 1 页</span>
+        <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpTokenNext">下一页</button>
+    </div>
+</section>
+
+<script>
+    var mcpView = {
+        root: $('#mcpPageRoot')[0],
+        reading: 0,
+        auditReading: 0,
+        creating: false,
+        enabled: false,
+        endpoint: '/mcp',
+        allowedOrigins: [],
+        catalog: [],
+        tokenMap: {},
+        createdToken: '',
+        createdTokenId: '',
+        tokenPage: 1,
+        tokenPages: 1,
+        auditTokenId: '',
+        auditTokenName: '',
+        auditPage: 1,
+        auditLimit: 20,
+        auditTotal: 0,
+        createModalIndex: null,
+        createdModalIndex: null,
+        connectModalIndex: null,
+        auditModalIndex: null
+    };
+
+    var mcpActionLabels = {read: '查询', write: '写入', delete: '删除'};
+    var mcpStatusMeta = {
+        active: {label: '有效', cls: 'govmq-status--success'},
+        revoked: {label: '已撤销', cls: ''},
+        expired: {label: '已过期', cls: 'govmq-status--warning'},
+        invalidated: {label: '改密失效', cls: 'govmq-status--danger'}
+    };
+    var mcpOutcomeMeta = {
+        success: {label: '成功', cls: 'govmq-status--success'},
+        rejected: {label: '拒绝', cls: 'govmq-status--warning'},
+        error: {label: '异常', cls: 'govmq-status--danger'},
+        pending: {label: '进行中', cls: ''}
+    };
+
+    function currentMcpView(view) {
+        return view === mcpView && view.root === $('#mcpPageRoot')[0];
+    }
+
+    function mcpFullEndpoint(endpoint) {
+        var origin = (window.location && window.location.origin) ? window.location.origin : '';
+        return origin + (endpoint || '/mcp');
+    }
+
+    function mcpModalArea(maxWidth, maxHeight) {
+        var vw = (window && window.innerWidth) ? window.innerWidth : 1280;
+        var vh = (window && window.innerHeight) ? window.innerHeight : 800;
+        var width = Math.max(300, Math.min(maxWidth, vw - 32)) + 'px';
+        if (maxHeight) {
+            var height = Math.max(320, Math.min(maxHeight, vh - 64)) + 'px';
+            return [width, height];
+        }
+        return width;
+    }
+
+    function mcpBuildSnippet(endpoint, token) {
+        return JSON.stringify({
+            mcpServers: {
+                govmq: {
+                    url: mcpFullEndpoint(endpoint),
+                    headers: {
+                        Authorization: 'Bearer ' + (token || '<替换为后台签发的 MCP 令牌>')
+                    }
+                }
+            }
+        }, null, 2);
+    }
+
+    function mcpOriginSummary(origins) {
+        if (origins && origins.length) {
+            return '原生客户端 + ' + origins.join('、');
+        }
+        return '仅原生客户端（无 Origin）';
+    }
+
+    function mcpCopyText(text, successMsg) {
+        function done() {
+            layer.msg(successMsg || '已复制到剪贴板', {skin: 'govmq-message-success'});
+        }
+        if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+                layer.msg('复制失败，请手动选中复制', {skin: 'govmq-message-danger'});
+            });
+            return;
+        }
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var copied = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (copied) done();
+            else layer.msg('复制失败，请手动选中复制', {skin: 'govmq-message-danger'});
+        } catch (e) {
+            layer.msg('复制失败，请手动选中复制', {skin: 'govmq-message-danger'});
+        }
+    }
+
+    function mcpSelectedScopes() {
+        var scopes = [];
+        $('#mcpScopeGrid input.mcp-scope-checkbox').each(function () {
+            if ($(this).prop('checked')) scopes.push($(this).val());
+        });
+        return scopes;
+    }
+
+    function mcpUpdateScopeCount() {
+        var total = $('#mcpScopeGrid input.mcp-scope-checkbox').length;
+        var selected = mcpSelectedScopes().length;
+        $('#mcpScopeCount').text('已选 ' + selected + ' / ' + total + ' 项');
+    }
+
+    function mcpApplyPreset(predicate) {
+        $('#mcpScopeGrid input.mcp-scope-checkbox').each(function () {
+            var val = $(this).val();
+            $(this).prop('checked', !!predicate(val));
+        });
+        mcpUpdateScopeCount();
+    }
+
+    function mcpBuildCatalogHtml(catalog, checkedAll) {
+        var html = '';
+        var checkedAttr = checkedAll ? ' checked' : '';
+        (catalog || []).forEach(function (group) {
+            html += '<div class="mcp-scope-group">';
+            html += '<div class="mcp-scope-group-title"><span>' + govmqEscapeHtml(group.label) + '</span><code>' + govmqEscapeHtml(group.resource) + '</code></div>';
+            html += '<div class="mcp-scope-options">';
+            (group.actions || []).forEach(function (action) {
+                var scope = group.resource + ':' + action;
+                html += '<label class="mcp-scope-chip">';
+                html += '<input type="checkbox" class="mcp-scope-checkbox" lay-ignore value="' + govmqEscapeHtml(scope) + '"' + checkedAttr + '>';
+                html += '<span>' + govmqEscapeHtml(mcpActionLabels[action] || action) + '</span>';
+                html += '</label>';
+            });
+            html += '</div></div>';
+        });
+        return html;
+    }
+
+    function mcpRenderCatalog(catalog) {
+        $('#mcpScopeGrid').html(mcpBuildCatalogHtml(catalog, true));
+        mcpApplyPreset(function () { return true; });
+    }
+
+    function mcpCatalogCounts(catalog) {
+        var total = 0;
+        var readTotal = 0;
+        (catalog || []).forEach(function (group) {
+            (group.actions || []).forEach(function (action) {
+                total++;
+                if (action === 'read') readTotal++;
+            });
+        });
+        return {total: total, readTotal: readTotal};
+    }
+
+    function mcpScopeSummaryLabel(view, scopes) {
+        var list = scopes || [];
+        var counts = mcpCatalogCounts(view.catalog);
+        if (counts.total > 0 && list.length >= counts.total) {
+            return '全部权限 (' + list.length + ')';
+        }
+        var allRead = list.length > 0 && list.every(function (sc) { return sc.slice(-5) === ':read'; });
+        if (allRead && counts.readTotal > 0 && list.length === counts.readTotal) {
+            return '全部只读 (' + list.length + ')';
+        }
+        return list.length + ' 项权限';
+    }
+
+    function mcpClearCreatedSecret(view) {
+        view.createdToken = '';
+        view.createdTokenId = '';
+    }
+
+    function mcpCloseCreatedModal(view) {
+        var idx = view.createdModalIndex;
+        mcpClearCreatedSecret(view);
+        if (idx !== null && idx !== undefined) {
+            view.createdModalIndex = null;
+            layer.close(idx);
+        }
+    }
+
+    function openMcpConnectModal(view) {
+        if (!currentMcpView(view) || view.connectModalIndex !== null) return;
+        var fullUrl = mcpFullEndpoint(view.endpoint);
+        var originText = mcpOriginSummary(view.allowedOrigins);
+        var snippet = mcpBuildSnippet(view.endpoint, '');
+        var content = [
+            '<div class="mcp-modal-body">',
+            '  <div class="mcp-kv-list">',
+            '    <div class="mcp-kv-row">',
+            '      <span class="mcp-kv-key">端点地址</span>',
+            '      <div class="mcp-kv-val">',
+            '        <code class="mcp-endpoint-url" id="mcpModalEndpointUrl">' + govmqEscapeHtml(fullUrl) + '</code>',
+            '        <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpModalCopyEndpoint">复制</button>',
+            '      </div>',
+            '    </div>',
+            '    <div class="mcp-kv-row">',
+            '      <span class="mcp-kv-key">鉴权方式</span>',
+            '      <div class="mcp-kv-val"><code>Authorization: Bearer &lt;token&gt;</code></div>',
+            '    </div>',
+            '    <div class="mcp-kv-row">',
+            '      <span class="mcp-kv-key">来源策略</span>',
+            '      <div class="mcp-kv-val" id="mcpOriginHint">' + govmqEscapeHtml(originText) + '</div>',
+            '    </div>',
+            '  </div>',
+            '  <div class="mcp-modal-subhead">',
+            '    <span>客户端配置（JSON）</span>',
+            '    <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpCopyConnectSnippet">复制配置</button>',
+            '  </div>',
+            '  <pre class="mcp-snippet" id="mcpClientSnippet">' + govmqEscapeHtml(snippet) + '</pre>',
+            '</div>'
+        ].join('');
+
+        view.connectModalIndex = layer.open({
+            type: 1,
+            title: 'MCP 接入配置',
+            skin: 'mcp-layer-modal',
+            shadeClose: true,
+            area: mcpModalArea(580),
+            content: content,
+            success: function () {
+                $('#mcpModalCopyEndpoint').on('click', function () {
+                    mcpCopyText(mcpFullEndpoint(view.endpoint), '接入地址已复制');
+                });
+                $('#mcpCopyConnectSnippet').on('click', function () {
+                    mcpCopyText(mcpBuildSnippet(view.endpoint, ''), '客户端配置已复制');
+                });
+            },
+            end: function () {
+                view.connectModalIndex = null;
+            }
+        });
+    }
+
+    function openMcpCreateModal(view) {
+        if (!currentMcpView(view) || view.createModalIndex !== null) return;
+        if (!view.catalog || !view.catalog.length) {
+            layer.msg('权限目录加载中，请稍后再试', {skin: 'govmq-message-danger'});
+            loadMcpTokens(view);
+            return;
+        }
+        var counts = mcpCatalogCounts(view.catalog);
+        var scopeGridHtml = mcpBuildCatalogHtml(view.catalog, true);
+        var content = [
+            '<form class="mcp-modal-body" id="mcpCreateForm" onsubmit="event.preventDefault(); createMcpTokenSubmit();">',
+            '  <div class="field-grid-2 field-stack">',
+            '    <div>',
+            '      <label class="field-label" for="mcpTokenName">令牌名称</label>',
+            '      <input type="text" id="mcpTokenName" maxlength="120" required placeholder="例如：Codex 运维助手" autocomplete="off" class="layui-input">',
+            '    </div>',
+            '    <div>',
+            '      <label class="field-label" for="mcpExpiresIn">有效期</label>',
+            '      <select id="mcpExpiresIn" class="layui-input" lay-ignore>',
+            '        <option value="86400">1 天</option>',
+            '        <option value="604800">7 天</option>',
+            '        <option value="2592000" selected>30 天</option>',
+            '        <option value="7776000">90 天</option>',
+            '        <option value="31536000">365 天</option>',
+            '        <option value="0">永久有效</option>',
+            '      </select>',
+            '    </div>',
+            '  </div>',
+            '  <div class="field-stack">',
+            '    <div class="mcp-scope-toolbar">',
+            '      <label class="field-label" style="margin-bottom:0;">权限范围 <small id="mcpScopeCount">已选 ' + counts.total + ' / ' + counts.total + ' 项</small></label>',
+            '      <div class="mcp-inline-actions">',
+            '        <button type="button" class="layui-btn layui-btn-xs" id="mcpPresetAll">全选</button>',
+            '        <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpPresetRead">全部只读</button>',
+            '        <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpPresetOrders">订单只读</button>',
+            '        <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpPresetClear">清空</button>',
+            '      </div>',
+            '    </div>',
+            '    <div class="mcp-scope-grid" id="mcpScopeGrid">' + scopeGridHtml + '</div>',
+            '  </div>',
+            '  <div class="mcp-modal-footer">',
+            '    <button type="button" class="layui-btn layui-btn-primary" id="mcpCreateCancel">取消</button>',
+            '    <button type="submit" class="layui-btn" id="mcpCreateBtn">签发令牌</button>',
+            '  </div>',
+            '</form>'
+        ].join('');
+
+        view.createModalIndex = layer.open({
+            type: 1,
+            title: '签发 MCP 令牌',
+            skin: 'mcp-layer-modal',
+            shadeClose: false,
+            area: mcpModalArea(640),
+            maxHeight: Math.max(360, ((window && window.innerHeight) ? window.innerHeight : 800) - 64),
+            content: content,
+            success: function (layero, index) {
+                mcpRenderCatalog(view.catalog);
+                $('#mcpScopeGrid').on('change', 'input.mcp-scope-checkbox', mcpUpdateScopeCount);
+                $('#mcpPresetAll').on('click', function () { mcpApplyPreset(function () { return true; }); });
+                $('#mcpPresetRead').on('click', function () { mcpApplyPreset(function (sc) { return sc.slice(-5) === ':read'; }); });
+                $('#mcpPresetOrders').on('click', function () {
+                    var set = {'stats:read': true, 'orders:read': true, 'monitor:read': true, 'notifications:read': true};
+                    mcpApplyPreset(function (sc) { return !!set[sc]; });
+                });
+                $('#mcpPresetClear').on('click', function () { mcpApplyPreset(function () { return false; }); });
+                $('#mcpCreateCancel').on('click', function () { layer.close(index); });
+            },
+            end: function () {
+                view.createModalIndex = null;
+            }
+        });
+    }
+
+    function openMcpCreatedModal(view, data) {
+        if (!currentMcpView(view)) return;
+        if (view.createdModalIndex !== null) {
+            layer.close(view.createdModalIndex);
+        }
+        view.createdToken = data.token || '';
+        view.createdTokenId = String(data.id);
+        var content = [
+            '<div class="mcp-modal-body">',
+            '  <div class="mcp-secret-alert">明文令牌仅展示一次，关闭后无法再次查看；修改管理员账密会使令牌失效。</div>',
+            '  <code class="mcp-secret-token" id="mcpCreatedTokenValue">' + govmqEscapeHtml(view.createdToken) + '</code>',
+            '  <div class="mcp-modal-footer mcp-modal-footer--split">',
+            '    <div class="mcp-inline-actions">',
+            '      <button type="button" class="layui-btn layui-btn-sm" id="mcpCopyCreatedToken">复制令牌</button>',
+            '      <button type="button" class="layui-btn layui-btn-sm layui-btn-primary" id="mcpCopyCreatedConfig">复制 JSON 配置</button>',
+            '    </div>',
+            '    <button type="button" class="layui-btn layui-btn-sm layui-btn-primary" id="mcpDismissCreated">我已保存</button>',
+            '  </div>',
+            '</div>'
+        ].join('');
+
+        view.createdModalIndex = layer.open({
+            type: 1,
+            title: '新令牌已签发',
+            skin: 'mcp-layer-modal',
+            shadeClose: false,
+            area: mcpModalArea(560),
+            content: content,
+            success: function (layero, index) {
+                $('#mcpCopyCreatedToken').on('click', function () {
+                    if (view.createdToken) mcpCopyText(view.createdToken, '明文令牌已复制');
+                });
+                $('#mcpCopyCreatedConfig').on('click', function () {
+                    if (view.createdToken) mcpCopyText(mcpBuildSnippet(view.endpoint, view.createdToken), '客户端 JSON 配置已复制');
+                });
+                $('#mcpDismissCreated').on('click', function () {
+                    mcpClearCreatedSecret(view);
+                    layer.close(index);
+                });
+            },
+            end: function () {
+                view.createdModalIndex = null;
+                mcpClearCreatedSecret(view);
+            }
+        });
+    }
+
+    function openMcpScopesModal(view, item) {
+        if (!currentMcpView(view) || !item) return;
+        var scopeSet = {};
+        (item.scopes || []).forEach(function (sc) { scopeSet[sc] = true; });
+        var groupsHtml = '';
+        var matched = {};
+        (view.catalog || []).forEach(function (group) {
+            var owned = [];
+            (group.actions || []).forEach(function (action) {
+                var sc = group.resource + ':' + action;
+                if (scopeSet[sc]) {
+                    matched[sc] = true;
+                    owned.push(mcpActionLabels[action] || action);
+                }
+            });
+            if (owned.length) {
+                groupsHtml += '<div class="mcp-scope-detail-row">';
+                groupsHtml += '<strong>' + govmqEscapeHtml(group.label) + '</strong>';
+                groupsHtml += '<div class="mcp-scope-tags">';
+                owned.forEach(function (label) {
+                    groupsHtml += '<span class="mcp-scope-tag">' + govmqEscapeHtml(label) + '</span>';
+                });
+                groupsHtml += '</div></div>';
+            }
+        });
+        var extras = (item.scopes || []).filter(function (sc) { return !matched[sc]; });
+        if (extras.length) {
+            groupsHtml += '<div class="mcp-scope-detail-row">';
+            groupsHtml += '<strong>其他</strong><div class="mcp-scope-tags">';
+            extras.forEach(function (sc) {
+                groupsHtml += '<span class="mcp-scope-tag">' + govmqEscapeHtml(sc) + '</span>';
+            });
+            groupsHtml += '</div></div>';
+        }
+        if (!groupsHtml) {
+            groupsHtml = '<div class="mcp-empty">无权限记录</div>';
+        }
+        layer.open({
+            type: 1,
+            title: '权限范围 · ' + govmqEscapeHtml(item.name),
+            skin: 'mcp-layer-modal',
+            shadeClose: true,
+            area: mcpModalArea(500),
+            content: '<div class="mcp-modal-body"><div class="mcp-scope-detail-list">' + groupsHtml + '</div></div>'
+        });
+    }
+
+    function openMcpAuditModal(view, tokenId, tokenName) {
+        if (!currentMcpView(view)) return;
+        view.auditTokenId = tokenId || '';
+        view.auditTokenName = tokenName || '';
+        view.auditPage = 1;
+        if (view.auditModalIndex !== null) {
+            loadMcpAudit(view);
+            return;
+        }
+        var content = [
+            '<div class="mcp-modal-body mcp-audit-modal">',
+            '  <div class="mcp-modal-toolbar">',
+            '    <span class="mcp-audit-filter" id="mcpAuditFilterLabel">全部令牌</span>',
+            '    <div class="mcp-inline-actions">',
+            '      <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpAuditResetFilter" style="display:none;">查看全部</button>',
+            '      <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpRefreshAudit">刷新</button>',
+            '    </div>',
+            '  </div>',
+            '  <div class="mcp-table-wrap mcp-audit-table-wrap">',
+            '    <table class="mcp-table">',
+            '      <thead>',
+            '      <tr>',
+            '        <th>时间</th>',
+            '        <th>令牌</th>',
+            '        <th>工具名称</th>',
+            '        <th>结果</th>',
+            '        <th>错误码</th>',
+            '        <th>来源 IP</th>',
+            '      </tr>',
+            '      </thead>',
+            '      <tbody id="mcpAuditBody">',
+            '      <tr><td colspan="6" class="mcp-empty">加载中…</td></tr>',
+            '      </tbody>',
+            '    </table>',
+            '  </div>',
+            '  <div class="mcp-pager" id="mcpAuditPager" style="display:none;">',
+            '    <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpAuditPrev">上一页</button>',
+            '    <span id="mcpAuditPageInfo">第 1 / 1 页</span>',
+            '    <button type="button" class="layui-btn layui-btn-xs layui-btn-primary" id="mcpAuditNext">下一页</button>',
+            '  </div>',
+            '</div>'
+        ].join('');
+
+        view.auditModalIndex = layer.open({
+            type: 1,
+            title: '工具调用审计',
+            skin: 'mcp-layer-modal',
+            shadeClose: true,
+            area: mcpModalArea(860, 560),
+            content: content,
+            success: function () {
+                $('#mcpRefreshAudit').on('click', function () { loadMcpAudit(view); });
+                $('#mcpAuditResetFilter').on('click', function () {
+                    view.auditTokenId = '';
+                    view.auditTokenName = '';
+                    view.auditPage = 1;
+                    loadMcpAudit(view);
+                });
+                $('#mcpAuditPrev').on('click', function () {
+                    if (view.auditPage > 1) {
+                        view.auditPage--;
+                        loadMcpAudit(view);
+                    }
+                });
+                $('#mcpAuditNext').on('click', function () {
+                    var totalPages = Math.max(1, Math.ceil(view.auditTotal / view.auditLimit));
+                    if (view.auditPage < totalPages) {
+                        view.auditPage++;
+                        loadMcpAudit(view);
+                    }
+                });
+                loadMcpAudit(view);
+            },
+            end: function () {
+                view.auditModalIndex = null;
+                view.auditReading++;
+            }
+        });
+    }
+
+    function mcpRenderTokens(view, data) {
+        var list = data.items || [];
+        var total = Number(data.count);
+        var activeCount = Number(data.active_count);
+        view.tokenPage = Number(data.page);
+        view.tokenPages = Math.max(1, Math.ceil(total / Number(data.limit)));
+        if (view.tokenPage > view.tokenPages) {
+            loadMcpTokens(view, view.tokenPages);
+            return;
+        }
+        view.tokenMap = {};
+        $('#mcpTokenSummary').text('共 ' + total + ' 个（有效 ' + activeCount + '）');
+        $('#mcpTokenPageInfo').text('第 ' + view.tokenPage + ' / ' + view.tokenPages + ' 页');
+        $('#mcpTokenPrev').prop('disabled', view.tokenPage <= 1);
+        $('#mcpTokenNext').prop('disabled', view.tokenPage >= view.tokenPages);
+        if (view.tokenPages > 1) $('#mcpTokenPager').show();
+        else $('#mcpTokenPager').hide();
+        if (!list.length) {
+            $('#mcpTokensBody').html('<tr><td colspan="7" class="mcp-empty">暂无令牌，点击右上角「签发令牌」创建。</td></tr>');
+            return;
+        }
+        var rows = '';
+        list.forEach(function (item) {
+            var idStr = String(item.id);
+            view.tokenMap[idStr] = item;
+            var meta = mcpStatusMeta[item.status] || {label: item.status || '未知', cls: ''};
+            var scopeLabel = mcpScopeSummaryLabel(view, item.scopes);
+            var scopeBtn = '<button type="button" class="mcp-scope-pill mcp-btn-scopes" data-id="' + govmqEscapeHtml(idStr) + '">' + govmqEscapeHtml(scopeLabel) + '</button>';
+            var expireText = Number(item.expires_at) > 0 ? govmqFormatTime(item.expires_at) : '永久';
+            var usedText = Number(item.last_used_at) > 0 ? govmqFormatTime(item.last_used_at) : '未使用';
+            var actions = '<div class="mcp-inline-actions">';
+            actions += '<button type="button" class="layui-btn layui-btn-xs layui-btn-primary mcp-btn-audit" data-id="' + govmqEscapeHtml(idStr) + '" data-name="' + govmqEscapeHtml(item.name) + '">审计</button>';
+            if (item.active) {
+                actions += '<button type="button" class="layui-btn layui-btn-xs layui-btn-danger mcp-btn-revoke" data-id="' + govmqEscapeHtml(idStr) + '" data-name="' + govmqEscapeHtml(item.name) + '">撤销</button>';
+            } else {
+                actions += '<button type="button" class="layui-btn layui-btn-xs layui-btn-primary mcp-btn-delete" data-id="' + govmqEscapeHtml(idStr) + '" data-name="' + govmqEscapeHtml(item.name) + '">删除</button>';
+            }
+            actions += '</div>';
+
+            rows += '<tr>';
+            rows += '<td><strong>' + govmqEscapeHtml(item.name) + '</strong></td>';
+            rows += '<td><span class="govmq-status ' + meta.cls + '">' + govmqEscapeHtml(meta.label) + '</span></td>';
+            rows += '<td>' + scopeBtn + '</td>';
+            rows += '<td class="mono">' + govmqEscapeHtml(govmqFormatTime(item.created_at)) + '</td>';
+            rows += '<td class="mono">' + govmqEscapeHtml(expireText) + '</td>';
+            rows += '<td class="mono">' + govmqEscapeHtml(usedText) + '</td>';
+            rows += '<td>' + actions + '</td>';
+            rows += '</tr>';
+        });
+        $('#mcpTokensBody').html(rows);
+    }
+
+    function mcpRenderAudit(data) {
+        var items = (data && data.items) || [];
+        var total = Number(data && data.count || 0);
+        var page = Number(data && data.page || 1);
+        var limit = Number(data && data.limit || mcpView.auditLimit);
+        mcpView.auditTotal = total;
+        mcpView.auditPage = page;
+        if (!items.length) {
+            $('#mcpAuditBody').html('<tr><td colspan="6" class="mcp-empty">暂无调用审计记录。</td></tr>');
+            $('#mcpAuditPager').hide();
+            return;
+        }
+        var rows = '';
+        items.forEach(function (row) {
+            var meta = mcpOutcomeMeta[row.outcome] || {label: row.outcome || '未知', cls: ''};
+            rows += '<tr>';
+            rows += '<td class="mono">' + govmqEscapeHtml(govmqFormatTime(row.created_at)) + '</td>';
+            rows += '<td>' + govmqEscapeHtml(row.token_name || ('#' + row.token_id)) + '</td>';
+            rows += '<td class="mono">' + govmqEscapeHtml(row.tool_name) + '</td>';
+            rows += '<td><span class="govmq-status ' + meta.cls + '">' + govmqEscapeHtml(meta.label) + '</span></td>';
+            rows += '<td class="mono">' + (row.error_code ? govmqEscapeHtml(row.error_code) : '—') + '</td>';
+            rows += '<td class="mono">' + (row.client_ip ? govmqEscapeHtml(row.client_ip) : '—') + '</td>';
+            rows += '</tr>';
+        });
+        $('#mcpAuditBody').html(rows);
+        var totalPages = Math.max(1, Math.ceil(total / limit));
+        $('#mcpAuditPageInfo').text('第 ' + page + ' / ' + totalPages + ' 页（共 ' + total + ' 条）');
+        $('#mcpAuditPrev').prop('disabled', page <= 1);
+        $('#mcpAuditNext').prop('disabled', page >= totalPages);
+        $('#mcpAuditPager').show();
+    }
+
+    function loadMcpTokens(view, page) {
+        var request = ++view.reading;
+        $.post('admin/index/getMcpTokens', {page: String(page || view.tokenPage), limit: '20'}, function (res) {
+            if (!currentMcpView(view) || request !== view.reading) return;
+            if (!res || res.code !== 1 || !res.data) {
+                layer.msg(govmqEscapeHtml(res && res.msg || '加载 MCP 配置失败'), {skin: 'govmq-message-danger'});
+                return;
+            }
+            var d = res.data;
+            view.enabled = !!d.enabled;
+            view.endpoint = d.endpoint || '/mcp';
+            view.allowedOrigins = d.allowed_origins || [];
+            $('#mcpEndpointUrl').text(mcpFullEndpoint(view.endpoint));
+            if (d.enabled) {
+                $('#mcpStatusBadge').attr('class', 'govmq-status govmq-status--success').text('已开启');
+            } else {
+                $('#mcpStatusBadge').attr('class', 'govmq-status govmq-status--danger').text('已关闭');
+            }
+            if (!view.catalog.length && d.scope_catalog && d.scope_catalog.length) {
+                view.catalog = d.scope_catalog;
+            }
+            mcpRenderTokens(view, d);
+        }, 'json');
+    }
+
+    function loadMcpAudit(view) {
+        var request = ++view.auditReading;
+        var payload = {page: String(view.auditPage), limit: String(view.auditLimit)};
+        if (view.auditTokenId) {
+            payload.tokenId = view.auditTokenId;
+            $('#mcpAuditFilterLabel').text('令牌：' + view.auditTokenName);
+            $('#mcpAuditResetFilter').show();
+        } else {
+            $('#mcpAuditFilterLabel').text('全部令牌');
+            $('#mcpAuditResetFilter').hide();
+        }
+        $.post('admin/index/getMcpAudit', payload, function (res) {
+            if (!currentMcpView(view) || request !== view.auditReading || view.auditModalIndex === null) return;
+            if (!res || res.code !== 1 || !res.data) {
+                layer.msg(govmqEscapeHtml(res && res.msg || '加载审计日志失败'), {skin: 'govmq-message-danger'});
+                return;
+            }
+            var pages = Math.max(1, Math.ceil(res.data.count / res.data.limit));
+            if (view.auditPage > pages) {
+                view.auditPage = pages;
+                loadMcpAudit(view);
+                return;
+            }
+            mcpRenderAudit(res.data);
+        }, 'json');
+    }
+
+    function createMcpTokenSubmit() {
+        var view = mcpView;
+        if (view.creating) return;
+        var name = $.trim($('#mcpTokenName').val() || '');
+        if (!name || Array.from(name).length > 120) {
+            return layer.msg('请输入 1 至 120 个字符的令牌名称', {skin: 'govmq-message-danger'});
+        }
+        var scopes = mcpSelectedScopes();
+        if (!scopes.length) {
+            return layer.msg('请至少选择一项权限范围', {skin: 'govmq-message-danger'});
+        }
+        var expiresIn = $('#mcpExpiresIn').val() || '2592000';
+        view.creating = true;
+        var btn = $('#mcpCreateBtn').prop('disabled', true);
+        $.post('admin/index/createMcpToken', {
+            name: name,
+            scopes: scopes.join(','),
+            expiresIn: expiresIn
+        }, function (res) {
+            if (!currentMcpView(view)) return;
+            if (!res || res.code !== 1 || !res.data) {
+                layer.msg(govmqEscapeHtml(res && res.msg || '签发失败'), {skin: 'govmq-message-danger'});
+                return;
+            }
+            if (view.createModalIndex !== null) {
+                var idx = view.createModalIndex;
+                view.createModalIndex = null;
+                layer.close(idx);
+            }
+            openMcpCreatedModal(view, res.data);
+            loadMcpTokens(view, 1);
+        }, 'json').fail(function (xhr) {
+            if (!currentMcpView(view)) return;
+            layer.msg(govmqEscapeHtml(xhr && xhr.responseJSON && xhr.responseJSON.msg || '签发请求失败，请刷新确认'), {skin: 'govmq-message-danger'});
+        }).always(function () {
+            view.creating = false;
+            btn.prop('disabled', false);
+        });
+    }
+
+    function mountMcpPage(view) {
+        if (!currentMcpView(view)) return;
+        $('#mcpOpenCreateModal').on('click', function () { openMcpCreateModal(view); });
+        $('#mcpOpenConnectModal').on('click', function () { openMcpConnectModal(view); });
+        $('#mcpOpenAuditModal').on('click', function () { openMcpAuditModal(view, '', ''); });
+        $('#mcpCopyEndpoint').on('click', function () {
+            mcpCopyText(mcpFullEndpoint(view.endpoint), '接入地址已复制');
+        });
+        $('#mcpTokenPrev').on('click', function () {
+            if (view.tokenPage > 1) loadMcpTokens(view, view.tokenPage - 1);
+        });
+        $('#mcpTokenNext').on('click', function () {
+            if (view.tokenPage < view.tokenPages) loadMcpTokens(view, view.tokenPage + 1);
+        });
+        $('#mcpRefreshTokens').on('click', function () { loadMcpTokens(view); });
+        $('#mcpTokensBody').on('click', '.mcp-btn-scopes', function () {
+            var id = String($(this).attr('data-id') || '');
+            openMcpScopesModal(view, view.tokenMap[id]);
+        });
+        $('#mcpTokensBody').on('click', '.mcp-btn-audit', function () {
+            var id = String($(this).attr('data-id') || '');
+            var name = String($(this).attr('data-name') || '');
+            openMcpAuditModal(view, id, name);
+        });
+        $('#mcpTokensBody').on('click', '.mcp-btn-revoke', function () {
+            var id = String($(this).attr('data-id') || '');
+            var name = String($(this).attr('data-name') || '');
+            layer.confirm('确定撤销令牌「' + govmqEscapeHtml(name) + '」？撤销后立即失效。', {skin: 'govmq-dialog-danger'}, function (index) {
+                layer.close(index);
+                if (!currentMcpView(view)) return;
+                $.post('admin/index/revokeMcpToken', {id: id}, function (res) {
+                    if (!currentMcpView(view)) return;
+                    if (res && res.code === 1 && id === view.createdTokenId) mcpCloseCreatedModal(view);
+                    layer.msg(govmqEscapeHtml(res && res.msg || '操作完成'), {skin: res && res.code === 1 ? 'govmq-message-success' : 'govmq-message-danger'});
+                    loadMcpTokens(view);
+                }, 'json');
+            });
+        });
+        $('#mcpTokensBody').on('click', '.mcp-btn-delete', function () {
+            var id = String($(this).attr('data-id') || '');
+            var name = String($(this).attr('data-name') || '');
+            layer.confirm('确定永久删除令牌「' + govmqEscapeHtml(name) + '」及其审计记录？', {skin: 'govmq-dialog-danger'}, function (index) {
+                layer.close(index);
+                if (!currentMcpView(view)) return;
+                $.post('admin/index/deleteMcpToken', {id: id}, function (res) {
+                    if (!currentMcpView(view)) return;
+                    if (res && res.code === 1 && id === view.createdTokenId) mcpCloseCreatedModal(view);
+                    layer.msg(govmqEscapeHtml(res && res.msg || '操作完成'), {skin: res && res.code === 1 ? 'govmq-message-success' : 'govmq-message-danger'});
+                    if (res && res.code === 1 && view.auditTokenId === id) {
+                        view.auditTokenId = '';
+                        view.auditTokenName = '';
+                        view.auditPage = 1;
+                    }
+                    loadMcpTokens(view);
+                    if (view.auditModalIndex !== null) loadMcpAudit(view);
+                }, 'json');
+            });
+        });
+
+        loadMcpTokens(view);
+    }
+
+    layui.use(['form', 'layer'], mountMcpPage.bind(null, mcpView));
+</script>
